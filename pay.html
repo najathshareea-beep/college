@@ -328,7 +328,7 @@ const fmtDate = d => {
 };
 
 /* ---------- STORE (localStorage) ---------- */
-const DB_KEY = 'PUTHANPALLI_mahallu_v1';
+const DB_KEY = 'puthanpalli_mahallu_v1';
 let db = null;
 function loadDB(){
   try{ db = JSON.parse(localStorage.getItem(DB_KEY)); }catch{ db = null; }
@@ -1273,7 +1273,7 @@ function exportJSON(){
   const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `PUTHANPALLI-backup-${todayIST()}.json`;
+  a.download = `puthanpalli-backup-${todayIST()}.json`;
   a.click();
   toast(t('saved'), 'ok');
 }
