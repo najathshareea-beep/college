@@ -55,7 +55,7 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 }
 .topsearch input::placeholder{color:rgba(255,255,255,.7)}
 .topsearch svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2}
-@media(min-width:720px){.topsearch{display:block} .tbtn.search{display:none}}
+@media(min-width:720px){.topsearch{display:block}}
 
 #side{
   position:fixed; left:0; top:0; bottom:0; width:240px; background:var(--card);
@@ -79,7 +79,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   body{padding-left:240px}
   body.bare{padding-left:0}
   #nav{display:none !important}
-  #top{padding-left:14px}
 }
 
 #nav{
@@ -129,10 +128,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px;
   font-weight:700; background:#eef1e8; color:var(--muted);
 }
-.pill.ok{background:#e3f1e0; color:#2d6a1f}
-.pill.bad{background:#fbe4e1; color:var(--red)}
-.pill.warn{background:#fdf0d5; color:var(--amber)}
-.pill.info{background:#e1ecfa; color:var(--blue)}
 
 .list{display:flex; flex-direction:column}
 .list .it{
@@ -162,7 +157,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   background:#eef1e8; border:0; padding:8px 14px; border-radius:999px; font-weight:600;
   font-size:13.5px; white-space:nowrap; color:var(--muted);
 }
-.tabs button.on{background:var(--green); color:#fff}
 
 .toast{
   position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
@@ -203,11 +197,19 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 .center{text-align:center}
 .muted{color:var(--muted); font-size:13px}
 .mt{margin-top:12px} .mb{margin-bottom:12px}
+.login-hint{
+  background:#f8f9f5; border:1px solid var(--line); border-radius:10px;
+  padding:10px 12px; font-size:12px; color:var(--muted); margin-top:14px; text-align:left;
+}
+.login-hint b{color:var(--text)}
+.login-hint code{
+  background:#eef1e8; padding:1px 5px; border-radius:4px; font-size:11px;
+  color:var(--green); font-weight:700;
+}
 </style>
 </head>
 <body class="bare">
 
-<!-- ================= SVG ICONS ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
   <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
@@ -246,15 +248,13 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 <script>
 /* ============================================================
    PUTHANPALLI MAHALLU — Full Single-File App
-   Data stored in localStorage (offline)
+   Login: House No + Phone  |  Staff: username + PIN
    ============================================================ */
 
-/* ---------- ICON HELPER ---------- */
 function icon(name, cls){
   return '<svg class="'+(cls||'')+'"><use href="#i-'+name+'"></use></svg>';
 }
 
-/* ---------- UTILS ---------- */
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -302,11 +302,10 @@ function defaultDB(){
   return {
     mahalName: 'പുത്തന്‍പള്ളി മഹല്ല്',
     users: [
-      {id:1, name:'പ്രസിഡന്റ്', role:'president', pin:'1111', lang:'ml'},
-      {id:2, name:'സെക്രട്ടറി', role:'secretary', pin:'2222', lang:'ml'},
-      {id:3, name:'ട്രഷറർ', role:'treasurer', pin:'3333', lang:'ml'},
-      {id:4, name:'കളക്ടർ', role:'collector', pin:'4444', lang:'ml'},
-      {id:5, name:'അംഗം', role:'member', pin:'5555', lang:'ml', houseId:1}
+      {id:1, name:'പ്രസിഡന്റ്', role:'president', username:'president', pin:'1111', lang:'ml'},
+      {id:2, name:'സെക്രട്ടറി', role:'secretary', username:'secretary', pin:'2222', lang:'ml'},
+      {id:3, name:'ട്രഷറർ', role:'treasurer', username:'treasurer', pin:'3333', lang:'ml'},
+      {id:4, name:'കളക്ടർ', role:'collector', username:'collector', pin:'4444', lang:'ml'}
     ],
     houses: [
       {id:1, no:'H-001', name:'മുഹമ്മദ് അഷ്റഫ്', phone:'9847000001', monthly:50000, members:5},
@@ -327,6 +326,12 @@ function loadDB(){
     db = defaultDB();
     saveDB();
   }
+  // migrate: staff users need username field
+  db.users.forEach(u => {
+    if(!u.username){
+      u.username = u.role; // president → "president"
+    }
+  });
   db.seq = db.seq || {payment:0, voucher:0};
   db.audit = db.audit || [];
   return db;
@@ -338,14 +343,6 @@ function audit(action, detail){
 }
 
 /* ---------- PERMISSIONS ---------- */
-const ALL_PERMS = ['houses.view','houses.edit','payments.add','payments.void','arrears.view','reports.view','settings.edit','users.edit','backup.get','audit.view','accounts.view','accounts.edit'];
-const ROLES = {
-  president: ALL_PERMS,
-  secretary: ALL_PERMS,
-  treasurer: ALL_PERMS,
-  collector: ['houses.view','payments.add','arrears.view'],
-  member: ['my.view']
-};
 const isMember = () => state.me?.role === 'member';
 
 /* ---------- STATE ---------- */
@@ -358,7 +355,10 @@ const T = {
     accounts:'അക്കൗണ്ട്സ്', reports:'റിപ്പോർട്ട്', settings:'സെറ്റിംഗ്സ്',
     audit:'ഓഡിറ്റ്', more:'കൂടുതൽ', my_house:'എന്റെ വീട്', my_account:'എന്റെ അക്കൗണ്ട്',
     search:'തിരയുക', search_ph:'വീട് നമ്പർ / പേര്...',
-    login:'ലോഗിൻ', logout:'ലോഗൗട്ട്', pin:'PIN', select_user:'ഉപയോക്താവിനെ തിരഞ്ഞെടുക്കുക',
+    login:'ലോഗിൻ', logout:'ലോഗൗട്ട്', pin:'പാസ്വേഡ്',
+    username:'യൂസർനെയിം', username_ph:'ഉദാ: H-001 അല്ലെങ്കിൽ president',
+    password_ph:'ഫോൺ നമ്പർ അല്ലെങ്കിൽ PIN',
+    select_user:'ലോഗിൻ',
     total_houses:'ആകെ വീടുകൾ', total_due:'ആകെ കുടിശ്ശിക', month_collection:'മാസ പിരിവ്',
     add_house:'വീട് ചേർക്കുക', edit_house:'വീട് എഡിറ്റ്', house_no:'വീട് നമ്പർ',
     name:'പേര്', phone:'ഫോൺ', monthly_amt:'മാസ തുക', members:'അംഗങ്ങൾ',
@@ -384,7 +384,7 @@ const T = {
     pending:'ബാക്കി', paid_upto:'അടച്ചത്',
     monthly_report:'മാസ റിപ്പോർട്ട്',
     total_income:'ആകെ വരവ്',
-    voucher_added:'വൗച്ചർ ചേർത്തു', login_failed:'PIN തെറ്റാണ്',
+    voucher_added:'വൗച്ചർ ചേർത്തു', login_failed:'യൂസർനെയിം അല്ലെങ്കിൽ പാസ്വേഡ് തെറ്റാണ്',
     welcome:'സ്വാഗതം', quick_actions:'പെട്ടെന്നുള്ള പ്രവർത്തനങ്ങൾ',
     recent_payments:'സമീപകാല പേയ്മെന്റുകൾ',
     no_houses:'വീടുകൾ ഇല്ല. ആദ്യത്തെ വീട് ചേർക്കുക.',
@@ -397,7 +397,10 @@ const T = {
     accounts:'Accounts', reports:'Reports', settings:'Settings',
     audit:'Audit', more:'More', my_house:'My House', my_account:'My Account',
     search:'Search', search_ph:'House no / name...',
-    login:'Login', logout:'Logout', pin:'PIN', select_user:'Select user',
+    login:'Login', logout:'Logout', pin:'Password',
+    username:'Username', username_ph:'e.g. H-001 or president',
+    password_ph:'Phone number or PIN',
+    select_user:'Login',
     total_houses:'Total Houses', total_due:'Total Arrears', month_collection:'Monthly Collection',
     add_house:'Add House', edit_house:'Edit House', house_no:'House No',
     name:'Name', phone:'Phone', monthly_amt:'Monthly Amount', members:'Members',
@@ -423,7 +426,7 @@ const T = {
     pending:'Pending', paid_upto:'Paid upto',
     monthly_report:'Monthly Report',
     total_income:'Total Income',
-    voucher_added:'Voucher added', login_failed:'Wrong PIN',
+    voucher_added:'Voucher added', login_failed:'Wrong username or password',
     welcome:'Welcome', quick_actions:'Quick Actions',
     recent_payments:'Recent Payments',
     no_houses:'No houses. Add the first house.',
@@ -461,7 +464,6 @@ function go(path, replace=false){
 }
 function navigate(path){ go(path); closeSide(); }
 
-/* ---------- ROUTE MATCHER ---------- */
 function matchRoute(path){
   if(/^\/login$/.test(path)) return screenLogin();
   if(/^\/$/.test(path)) return isMember() ? screenMy() : screenHome();
@@ -606,49 +608,103 @@ function render(){
 }
 
 /* ============================================================
-   SCREENS
+   LOGIN (username + password)
    ============================================================ */
+function normalizeUsername(s){
+  return String(s||'').toLowerCase().trim().replace(/[\s\-_]/g,'');
+}
 
-/* ---------- LOGIN ---------- */
 function screenLogin(){
-  const users = db.users;
   $('#main').innerHTML = `
     <div style="max-width:380px;margin:40px auto">
-      <div class="card center">
-        <div style="width:70px;height:70px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 14px">
-          ${icon('mosque')}
+      <div class="card">
+        <div class="center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 14px">
+            ${icon('mosque')}
+          </div>
+          <h1>${esc(db.mahalName)}</h1>
         </div>
-        <h1>${esc(db.mahalName)}</h1>
-        <p class="muted">${t('select_user')}</p>
-        <label>${t('select_user')}</label>
-        <select id="loginUser">
-          ${users.map(u => `<option value="${u.id}">${esc(u.name)} — ${t('role_'+u.role)}</option>`).join('')}
-        </select>
+
+        <label>${t('username')}</label>
+        <input id="loginUser" type="text" autocomplete="username" autocapitalize="characters"
+               placeholder="${t('username_ph')}" spellcheck="false">
+
         <label>${t('pin')}</label>
-        <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
-        <button class="btn block mt" onclick="doLogin()">${t('login')}</button>
-        <p class="muted mt" style="font-size:12px">Demo PIN: 1111 (president), 2222, 3333, 4444, 5555</p>
+        <input id="loginPin" type="password" autocomplete="current-password"
+               placeholder="${t('password_ph')}">
+
+        <button class="btn block mt" onclick="doLogin()">${icon('check')} ${t('login')}</button>
+
+        <div class="login-hint">
+          <b>എങ്ങനെ ലോഗിൻ ചെയ്യാം:</b><br><br>
+          <b>വീട്ടുകാർ:</b><br>
+          യൂസർനെയിം: വീട് നമ്പർ <code>H-001</code><br>
+          പാസ്വേഡ്: ഫോൺ നമ്പർ <code>9847000001</code><br><br>
+          <b>ഭരണസമിതി:</b><br>
+          <code>president</code> / <code>1111</code><br>
+          <code>secretary</code> / <code>2222</code><br>
+          <code>treasurer</code> / <code>3333</code><br>
+          <code>collector</code> / <code>4444</code>
+        </div>
       </div>
     </div>
   `;
-  $('#loginPin').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
-  setTimeout(()=> $('#loginPin')?.focus(), 100);
+  const user = $('#loginUser'), pin = $('#loginPin');
+  user.addEventListener('keydown', e => { if(e.key === 'Enter') pin.focus(); });
+  pin.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+  setTimeout(()=> user?.focus(), 100);
 }
+
 function doLogin(){
-  const uid = +$('#loginUser').value;
-  const pin = $('#loginPin').value.trim();
-  const u = db.users.find(x => x.id === uid);
-  if(!u || u.pin !== pin){ toast(t('login_failed'), 'err'); return; }
-  state.me = u;
-  state.lang = u.lang || localStorage.getItem('mh_lang') || 'ml';
-  localStorage.setItem('mh_user', u.id);
+  const unameRaw = $('#loginUser').value.trim();
+  const pass = $('#loginPin').value.trim();
+  if(!unameRaw || !pass){ toast(t('login_failed'), 'err'); return; }
+
+  const uname = normalizeUsername(unameRaw);
+  let user = null;
+
+  // 1) Try staff users (username or role match)
+  const staff = db.users.find(u =>
+    normalizeUsername(u.username) === uname ||
+    normalizeUsername(u.role) === uname ||
+    normalizeUsername(u.name) === uname
+  );
+  if(staff && staff.pin === pass){
+    user = staff;
+  }
+
+  // 2) Try house members (house.no match, password = phone)
+  if(!user){
+    const house = db.houses.find(h => normalizeUsername(h.no) === uname);
+    if(house){
+      const phone = String(house.phone || '').replace(/\D/g,'');
+      if(phone && phone === String(pass).replace(/\D/g,'')){
+        user = {
+          id: 1000 + house.id,
+          name: house.name,
+          role: 'member',
+          username: house.no,
+          lang: localStorage.getItem('mh_lang') || 'ml',
+          houseId: house.id
+        };
+      }
+    }
+  }
+
+  if(!user){ toast(t('login_failed'), 'err'); return; }
+
+  state.me = user;
+  state.lang = user.lang || localStorage.getItem('mh_lang') || 'ml';
+  localStorage.setItem('mh_user', JSON.stringify({id:user.id, role:user.role, houseId:user.houseId||null}));
   localStorage.setItem('mh_lang', state.lang);
-  audit('login', u.name+' logged in');
+  audit('login', user.name+' ('+user.role+') logged in');
   saveDB();
   go('/', true);
 }
 
-/* ---------- HOME ---------- */
+/* ============================================================
+   SCREENS
+   ============================================================ */
 function screenHome(){
   const cur = currentMonth();
   const houses = db.houses;
@@ -662,14 +718,12 @@ function screenHome(){
       <h1 style="margin:0">${t('welcome')}, ${esc(state.me.name)}</h1>
       <div class="muted">${monthLabel(cur)}</div>
     </div>
-
     <div class="grid g2 mb">
       <div class="stat"><span class="lbl">${t('total_houses')}</span><span class="val">${houses.length}</span></div>
       <div class="stat info"><span class="lbl">${t('month_collection')}</span><span class="val">${formatINR(monthTotal)}</span></div>
       <div class="stat ${totalDue>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(totalDue)}</span></div>
       <div class="stat"><span class="lbl">${t('total_income')}</span><span class="val">${formatINR(voucherTotal('in'))}</span></div>
     </div>
-
     <div class="card">
       <h2>${t('quick_actions')}</h2>
       <div class="grid g2">
@@ -679,7 +733,6 @@ function screenHome(){
         <button class="btn sec" onclick="navigate('/reports')">${icon('chart')} ${t('reports')}</button>
       </div>
     </div>
-
     <div class="card">
       <h2>${t('recent_payments')}</h2>
       ${recent.length ? `<div class="list">${recent.map(p => {
@@ -697,7 +750,6 @@ function screenHome(){
   `;
 }
 
-/* ---------- COLLECT ---------- */
 function screenCollect(houseId){
   const cur = currentMonth();
   const houses = db.houses.slice().sort((a,b) => a.no.localeCompare(b.no));
@@ -716,7 +768,6 @@ function screenCollect(houseId){
           <div class="stat ${due>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(due)}</span></div>
         </div>
       </div>
-
       <div class="card">
         <h2>${t('pay')}</h2>
         <label>${t('month')}</label>
@@ -770,7 +821,6 @@ function screenCollect(houseId){
   `;
 }
 
-/* ---------- SAVE PAYMENT ---------- */
 function savePayment(houseId){
   const month = $('#payMonth').value;
   const amt = parseRupees($('#payAmount').value);
@@ -794,7 +844,6 @@ function savePayment(houseId){
   navigate('/receipt/' + pay.id);
 }
 
-/* ---------- RECEIPT ---------- */
 function screenReceipt(id){
   const p = db.payments.find(x => x.id === id);
   if(!p){ toast(t('invalid'),'err'); navigate('/'); return; }
@@ -835,14 +884,10 @@ function shareReceipt(id){
   const p = db.payments.find(x => x.id === id);
   const h = db.houses.find(x => x.id === p.houseId);
   const text = `${db.mahalName}\n${t('receipt')}: ${p.receiptNo}\n${h?.name} (${h?.no})\n${monthLabel(p.month)}\n${formatINR(p.amount)}\n${fmtDate(p.date)}`;
-  if(navigator.share){
-    navigator.share({title: 'Receipt', text}).catch(()=>{});
-  } else if(navigator.clipboard){
-    navigator.clipboard.writeText(text).then(()=> toast('Copied', 'ok'));
-  }
+  if(navigator.share){ navigator.share({title: 'Receipt', text}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=> toast('Copied', 'ok')); }
 }
 
-/* ---------- HOUSES ---------- */
 function screenHouses(){
   const search = (state.query.q || '').toLowerCase();
   const list = db.houses.filter(h => !search || h.no.toLowerCase().includes(search) || h.name.toLowerCase().includes(search) || (h.phone||'').includes(search));
@@ -901,7 +946,6 @@ function screenHouse(id){
         <button class="btn sec" onclick="callHouse('${esc(h.phone||'')}')">${icon('user')} ${t('call')}</button>
       </div>
     </div>
-
     <div class="card">
       <h2>${t('payment_history')}</h2>
       ${pays.length ? `<div class="list">${pays.map(p => `
@@ -915,7 +959,6 @@ function screenHouse(id){
         </div>
       `).join('')}</div>` : `<div class="empty">${icon('rupee')}<div>${t('no_payments')}</div></div>`}
     </div>
-
     ${months.length ? `<div class="card">
       <h2>${t('pending')} ${t('months')}</h2>
       <div class="tabs">${months.map(m => `<button onclick="quickPay(${h.id},'${m}')">${monthLabel(m)} — ${formatINR(h.monthly)}</button>`).join('')}</div>
@@ -939,7 +982,6 @@ function quickPay(houseId, month){
   navigate('/receipt/' + pay.id);
 }
 
-/* ---------- HOUSE FORM ---------- */
 function screenHouseForm(id){
   const h = id ? db.houses.find(x => x.id === id) : null;
   $('#main').innerHTML = `
@@ -951,7 +993,7 @@ function screenHouseForm(id){
       <label>${t('name')}</label>
       <input id="hName" value="${esc(h?.name||'')}">
       <label>${t('phone')}</label>
-      <input id="hPhone" type="tel" value="${esc(h?.phone||'')}">
+      <input id="hPhone" type="tel" value="${esc(h?.phone||'')}" placeholder="10 അക്ക ഫോൺ നമ്പർ">
       <label>${t('monthly_amt')} (₹)</label>
       <input id="hMonthly" type="text" inputmode="decimal" value="${h ? (h.monthly/100).toFixed(2) : '500.00'}">
       <label>${t('members')}</label>
@@ -971,6 +1013,9 @@ function saveHouse(id){
   const monthly = parseRupees($('#hMonthly').value);
   const members = +$('#hMembers').value || 0;
   if(!no || !name || !monthly){ toast(t('invalid'),'err'); return; }
+  // validate unique house no
+  const dup = db.houses.find(x => x.id !== id && normalizeUsername(x.no) === normalizeUsername(no));
+  if(dup){ toast('ഈ വീട് നമ്പർ നിലവിലുണ്ട്: '+dup.no, 'err'); return; }
   if(id){
     const h = db.houses.find(x => x.id === id);
     if(h) Object.assign(h, {no, name, phone, monthly, members});
@@ -995,7 +1040,6 @@ function deleteHouse(id){
   navigate('/houses');
 }
 
-/* ---------- ARREARS ---------- */
 function screenArrears(){
   const rows = db.houses.map(h => ({h, due: houseDue(h), months: pendingMonths(h)}))
     .filter(r => r.due > 0).sort((a,b) => b.due - a.due);
@@ -1024,7 +1068,6 @@ function screenArrears(){
   `;
 }
 
-/* ---------- ACCOUNTS ---------- */
 function voucherTotal(type){
   return db.vouchers.filter(v => v.type === type).reduce((s,v) => s + v.amount, 0);
 }
@@ -1097,7 +1140,6 @@ function saveVoucher(){
   render();
 }
 
-/* ---------- REPORTS ---------- */
 function screenReports(){
   const cur = currentMonth();
   const months = [];
@@ -1136,7 +1178,6 @@ function screenReports(){
   `;
 }
 
-/* ---------- SETTINGS ---------- */
 function screenSettings(){
   $('#main').innerHTML = `
     <div class="mb"><h1>${t('settings_title')}</h1></div>
@@ -1197,6 +1238,7 @@ function restoreJSON(input){
       const data = JSON.parse(r.result);
       if(!data.houses || !data.users) throw new Error('bad');
       db = data;
+      db.users.forEach(u => { if(!u.username) u.username = u.role; });
       saveDB();
       toast(t('saved'), 'ok');
       render();
@@ -1218,7 +1260,6 @@ function exportCSV(){
   a.click();
 }
 
-/* ---------- AUDIT ---------- */
 function screenAudit(){
   $('#main').innerHTML = `
     <a class="back" href="#" onclick="navigate('/settings');return false">${icon('back')} ${t('settings')}</a>
@@ -1238,7 +1279,6 @@ function screenAudit(){
   `;
 }
 
-/* ---------- MY (Member) ---------- */
 function screenMy(){
   const h = db.houses.find(x => x.id === (state.me.houseId || 0));
   if(!h){
@@ -1274,9 +1314,7 @@ function screenMy(){
   `;
 }
 
-/* ============================================================
-   CORE CALCULATIONS
-   ============================================================ */
+/* ---------- CORE CALCULATIONS ---------- */
 function pendingMonths(h){
   const cur = currentMonth();
   let start = addMonths(cur, -11);
@@ -1294,9 +1332,7 @@ function pendingMonths(h){
   }
   return out;
 }
-function houseDue(h){
-  return pendingMonths(h).length * h.monthly;
-}
+function houseDue(h){ return pendingMonths(h).length * h.monthly; }
 function paidUpto(h){
   const pays = db.payments.filter(p => p.houseId === h.id).map(p => p.month).sort();
   if(!pays.length) return '—';
@@ -1313,19 +1349,27 @@ function callHouse(phone){
 function boot(){
   loadDB();
   state.lang = localStorage.getItem('mh_lang') || 'ml';
-  const uid = localStorage.getItem('mh_user');
-  if(uid){
-    const u = db.users.find(x => x.id === +uid);
-    if(u){ state.me = u; state.lang = u.lang || state.lang; }
+  const saved = localStorage.getItem('mh_user');
+  if(saved){
+    try{
+      const parsed = JSON.parse(saved);
+      if(parsed.role && parsed.role !== 'member'){
+        const u = db.users.find(x => x.id === parsed.id);
+        if(u){ state.me = u; state.lang = u.lang || state.lang; }
+      } else if(parsed.houseId){
+        const h = db.houses.find(x => x.id === parsed.houseId);
+        if(h){
+          state.me = {id:1000+h.id, name:h.name, role:'member', username:h.no, lang:state.lang, houseId:h.id};
+        }
+      }
+    }catch{}
   }
   render();
 }
 
-/* ---------- EVENT LISTENERS ---------- */
 window.addEventListener('popstate', render);
 $('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
 
-/* ---------- EXPOSE TO GLOBAL ---------- */
 Object.assign(window, {
   navigate, go, render, boot, toast, closeModal,
   doLogin, logout, switchLang, openSide, closeSide,
@@ -1334,7 +1378,6 @@ Object.assign(window, {
   exportJSON, restoreJSON, exportCSV, callHouse, quickPay
 });
 
-/* ---------- START ---------- */
 boot();
 </script>
 </body>
