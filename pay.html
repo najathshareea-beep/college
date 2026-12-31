@@ -246,11 +246,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
 <script>
-/* ============================================================
-   PUTHANPALLI MAHALLU — Full Single-File App
-   Login: House No + Phone  |  Staff: username + PIN
-   ============================================================ */
-
 function icon(name, cls){
   return '<svg class="'+(cls||'')+'"><use href="#i-'+name+'"></use></svg>';
 }
@@ -294,7 +289,6 @@ const fmtDate = d => {
   return dd+'/'+m+'/'+y;
 };
 
-/* ---------- STORE ---------- */
 const DB_KEY = 'PUTHANPALLI_mahallu_v1';
 let db = null;
 
@@ -326,7 +320,7 @@ function loadDB(){
     db = defaultDB();
     saveDB();
   }
-  // migrate: staff users need username field
+  
   db.users.forEach(u => {
     if(!u.username){
       u.username = u.role; // president → "president"
@@ -342,13 +336,10 @@ function audit(action, detail){
   db.audit = db.audit.slice(0, 500);
 }
 
-/* ---------- PERMISSIONS ---------- */
 const isMember = () => state.me?.role === 'member';
 
-/* ---------- STATE ---------- */
 const state = { me: null, lang: 'ml', route: '/', query: {} };
 
-/* ---------- TRANSLATIONS ---------- */
 const T = {
   ml: {
     home:'ഹോം', collect:'പിരിവ്', houses:'വീടുകൾ', arrears:'കുടിശ്ശിക',
@@ -437,7 +428,6 @@ const T = {
 };
 const t = k => (T[state.lang] || T.ml)[k] || k;
 
-/* ---------- TOAST ---------- */
 let toastTimer;
 function toast(msg, type=''){
   const el = $('#toast');
@@ -447,7 +437,6 @@ function toast(msg, type=''){
   toastTimer = setTimeout(()=> el.classList.remove('on'), 2200);
 }
 
-/* ---------- MODAL ---------- */
 function openModal(html){
   $('#modalBox').innerHTML = html;
   $('#modal').classList.add('on');
@@ -456,7 +445,6 @@ function closeModal(){
   $('#modal').classList.remove('on');
 }
 
-/* ---------- ROUTER ---------- */
 function go(path, replace=false){
   if(replace) history.replaceState(null, '', path);
   else history.pushState(null, '', path);
@@ -484,7 +472,6 @@ function matchRoute(path){
   return screenHome();
 }
 
-/* ---------- FRAME ---------- */
 function renderFrame(){
   const top = $('#top'), side = $('#side'), nav = $('#nav');
   const path = state.route;
@@ -587,7 +574,6 @@ function logout(){
   go('/login', true);
 }
 
-/* ---------- RENDER ---------- */
 function render(){
   const full = location.pathname + location.search;
   const [p, q] = full.split('?');
@@ -607,9 +593,6 @@ function render(){
   window.scrollTo(0,0);
 }
 
-/* ============================================================
-   LOGIN (username + password)
-   ============================================================ */
 function normalizeUsername(s){
   return String(s||'').toLowerCase().trim().replace(/[\s\-_]/g,'');
 }
@@ -663,7 +646,6 @@ function doLogin(){
   const uname = normalizeUsername(unameRaw);
   let user = null;
 
-  // 1) Try staff users (username or role match)
   const staff = db.users.find(u =>
     normalizeUsername(u.username) === uname ||
     normalizeUsername(u.role) === uname ||
@@ -673,7 +655,6 @@ function doLogin(){
     user = staff;
   }
 
-  // 2) Try house members (house.no match, password = phone)
   if(!user){
     const house = db.houses.find(h => normalizeUsername(h.no) === uname);
     if(house){
@@ -702,9 +683,6 @@ function doLogin(){
   go('/', true);
 }
 
-/* ============================================================
-   SCREENS
-   ============================================================ */
 function screenHome(){
   const cur = currentMonth();
   const houses = db.houses;
@@ -1013,7 +991,6 @@ function saveHouse(id){
   const monthly = parseRupees($('#hMonthly').value);
   const members = +$('#hMembers').value || 0;
   if(!no || !name || !monthly){ toast(t('invalid'),'err'); return; }
-  // validate unique house no
   const dup = db.houses.find(x => x.id !== id && normalizeUsername(x.no) === normalizeUsername(no));
   if(dup){ toast('ഈ വീട് നമ്പർ നിലവിലുണ്ട്: '+dup.no, 'err'); return; }
   if(id){
@@ -1314,7 +1291,6 @@ function screenMy(){
   `;
 }
 
-/* ---------- CORE CALCULATIONS ---------- */
 function pendingMonths(h){
   const cur = currentMonth();
   let start = addMonths(cur, -11);
@@ -1343,9 +1319,6 @@ function callHouse(phone){
   location.href = 'tel:' + phone;
 }
 
-/* ============================================================
-   BOOT
-   ============================================================ */
 function boot(){
   loadDB();
   state.lang = localStorage.getItem('mh_lang') || 'ml';
