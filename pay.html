@@ -34,7 +34,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 .row{display:flex; gap:10px} .row>*{flex:1}
 .sp{flex:1}
 
-/* ---------- Header ---------- */
 #top{
   position:sticky; top:0; z-index:50; background:var(--green); color:#fff;
   display:flex; align-items:center; gap:10px; padding:10px 14px;
@@ -42,7 +41,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   box-shadow:0 1px 4px rgba(0,0,0,.15);
 }
 #top .brand{display:flex; align-items:center; gap:8px; color:#fff; font-weight:800; letter-spacing:.5px}
-#top .brand img{height:26px}
 #top .brand span{font-size:13px; opacity:.9}
 .tbtn{
   background:rgba(255,255,255,.15); border:0; color:#fff; width:38px; height:38px;
@@ -59,7 +57,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 .topsearch svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2}
 @media(min-width:720px){.topsearch{display:block} .tbtn.search{display:none}}
 
-/* ---------- Sidebar ---------- */
 #side{
   position:fixed; left:0; top:0; bottom:0; width:240px; background:var(--card);
   border-right:1px solid var(--line); z-index:60; padding:16px 10px;
@@ -81,12 +78,10 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   #side{transform:none; box-shadow:none}
   body{padding-left:240px}
   body.bare{padding-left:0}
-  #side .foot{display:block}
   #nav{display:none !important}
   #top{padding-left:14px}
 }
 
-/* ---------- Bottom nav ---------- */
 #nav{
   position:fixed; bottom:0; left:0; right:0; z-index:50; background:var(--card);
   border-top:1px solid var(--line); display:flex;
@@ -99,7 +94,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 #nav a.on{color:var(--green)}
 #nav a svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 
-/* ---------- Main ---------- */
 #main{padding:14px; max-width:1100px; margin:0 auto}
 .card{
   background:var(--card); border-radius:var(--radius); padding:16px;
@@ -170,14 +164,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 }
 .tabs button.on{background:var(--green); color:#fff}
 
-.monthbar{display:flex; align-items:center; gap:8px; margin-bottom:12px}
-.monthbar button{
-  background:#eef1e8; border:0; width:36px; height:36px; border-radius:10px;
-  display:grid; place-items:center; flex:none;
-}
-.monthbar button svg{width:18px; height:18px; stroke:var(--text); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
-.monthbar .m{flex:1; text-align:center; font-weight:800; font-size:16px}
-
 .toast{
   position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
   background:#1c2416; color:#fff; padding:11px 18px; border-radius:999px;
@@ -213,7 +199,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 .receipt table td:last-child{text-align:right; font-weight:700}
 .receipt .tot{font-size:16px; font-weight:900; text-align:center; padding:8px 0}
 
-.role-badge{font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,.2); color:#fff}
 .hide{display:none !important}
 .center{text-align:center}
 .muted{color:var(--muted); font-size:13px}
@@ -225,17 +210,11 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 <!-- ================= SVG ICONS ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
   <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M5 20V12a7 7 0 0114 0v8M3 20h18M12 2v3M9 20v-4a3 3 0 016 0v4"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M4 4h16"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
   <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 9h10M7 4c7 0 7 9 0 9l8 8"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
-  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M2 20c0-3.6 2.7-5.6 6-5.6s6 2 6 5.6M15.5 14.6c3.2-.4 6.5 1.3 6.5 5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
@@ -244,7 +223,6 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3M7 14h10v7H7z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
@@ -257,20 +235,11 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 </svg>
 
-<!-- ================= HEADER ================= -->
 <header id="top"></header>
-
-<!-- ================= SIDEBAR ================= -->
 <nav id="side"></nav>
 <div id="scrim" onclick="closeSide()"></div>
-
-<!-- ================= MAIN ================= -->
 <main id="main"></main>
-
-<!-- ================= BOTTOM NAV ================= -->
 <nav id="nav"></nav>
-
-<!-- ================= TOAST / MODAL ================= -->
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
@@ -287,10 +256,8 @@ function icon(name, cls){
 
 /* ---------- UTILS ---------- */
 const $ = (s, el=document) => el.querySelector(s);
-const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* Money: store as integer paise */
 const parseRupees = s => {
   if(s==null) return null;
   let t = String(s).replace(/[₹,\s]/g,'').replace(/^rs\.?/i,'');
@@ -327,39 +294,41 @@ const fmtDate = d => {
   return dd+'/'+m+'/'+y;
 };
 
-/* ---------- STORE (localStorage) ---------- */
-const DB_KEY = 'puthanpalli_mahallu_v1';
+/* ---------- STORE ---------- */
+const DB_KEY = 'PUTHANPALLI_mahallu_v1';
 let db = null;
+
+function defaultDB(){
+  return {
+    mahalName: 'പുത്തന്‍പള്ളി മഹല്ല്',
+    users: [
+      {id:1, name:'പ്രസിഡന്റ്', role:'president', pin:'1111', lang:'ml'},
+      {id:2, name:'സെക്രട്ടറി', role:'secretary', pin:'2222', lang:'ml'},
+      {id:3, name:'ട്രഷറർ', role:'treasurer', pin:'3333', lang:'ml'},
+      {id:4, name:'കളക്ടർ', role:'collector', pin:'4444', lang:'ml'},
+      {id:5, name:'അംഗം', role:'member', pin:'5555', lang:'ml', houseId:1}
+    ],
+    houses: [
+      {id:1, no:'H-001', name:'മുഹമ്മദ് അഷ്റഫ്', phone:'9847000001', monthly:50000, members:5},
+      {id:2, no:'H-002', name:'അബ്ദുൽ റഹ്മാൻ', phone:'9847000002', monthly:50000, members:4},
+      {id:3, no:'H-003', name:'ഫാത്തിമ സുബൈദ', phone:'9847000003', monthly:50000, members:6},
+      {id:4, no:'H-004', name:'ഇബ്രാഹിം ഖാൻ', phone:'9847000004', monthly:75000, members:3}
+    ],
+    payments: [],
+    vouchers: [],
+    seq: {payment: 0, voucher: 0},
+    audit: []
+  };
+}
+
 function loadDB(){
   try{ db = JSON.parse(localStorage.getItem(DB_KEY)); }catch{ db = null; }
-  if(!db){
-    db = {
-      mahalName: 'പുത്തന്‍പള്ളി മഹല്ല്',
-      users: [
-        {id:1, name:'പ്രസിഡന്റ്', role:'president', pin:'1111', lang:'ml'},
-        {id:2, name:'സെക്രട്ടറി', role:'secretary', pin:'2222', lang:'ml'},
-        {id:3, name:'ട്രഷറർ', role:'treasurer', pin:'3333', lang:'ml'},
-        {id:4, name:'കളക്ടർ', role:'collector', pin:'4444', lang:'ml'},
-        {id:5, name:'അംഗം', role:'member', pin:'5555', lang:'ml', houseId:1},
-      ],
-      houses: [
-        {id:1, no:'H-001', name:'മുഹമ്മദ് അഷ്റഫ്', phone:'9847000001', monthly:50000, members:5},
-        {id:2, no:'H-002', name:'അബ്ദുൽ റഹ്മാൻ', phone:'9847000002', monthly:50000, members:4},
-        {id:3, no:'H-003', name:'ഫാത്തിമ സുബൈദ', phone:'9847000003', monthly:50000, members:6},
-        {id:4, no:'H-004', name:'ഇബ്രാഹിം ഖാൻ', phone:'9847000004', monthly:75000, members:3},
-      ],
-      payments: [], // {id, houseId, month, amount(paise), mode, date, note, receiptNo}
-      vouchers: [], // {id, date, type(in/out), head, amount, note}
-      seq: {payment: 0, voucher: 0},
-      audit: [],
-      modules: {},
-    };
+  if(!db || !db.houses || !db.users){
+    db = defaultDB();
     saveDB();
   }
-  // ensure fields
   db.seq = db.seq || {payment:0, voucher:0};
   db.audit = db.audit || [];
-  db.modules = db.modules || {};
   return db;
 }
 function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
@@ -375,18 +344,12 @@ const ROLES = {
   secretary: ALL_PERMS,
   treasurer: ALL_PERMS,
   collector: ['houses.view','payments.add','arrears.view'],
-  member: ['my.view'],
+  member: ['my.view']
 };
-const can = perm => (ROLES[state.me?.role]||[]).includes(perm);
 const isMember = () => state.me?.role === 'member';
 
 /* ---------- STATE ---------- */
-const state = {
-  me: null,
-  lang: 'ml',
-  route: location.pathname,
-  query: {},
-};
+const state = { me: null, lang: 'ml', route: '/', query: {} };
 
 /* ---------- TRANSLATIONS ---------- */
 const T = {
@@ -396,8 +359,7 @@ const T = {
     audit:'ഓഡിറ്റ്', more:'കൂടുതൽ', my_house:'എന്റെ വീട്', my_account:'എന്റെ അക്കൗണ്ട്',
     search:'തിരയുക', search_ph:'വീട് നമ്പർ / പേര്...',
     login:'ലോഗിൻ', logout:'ലോഗൗട്ട്', pin:'PIN', select_user:'ഉപയോക്താവിനെ തിരഞ്ഞെടുക്കുക',
-    dashboard:'ഡാഷ്ബോർഡ്', total_houses:'ആകെ വീടുകൾ', total_collected:'ഈ മാസം പിരിവ്',
-    total_due:'ആകെ കുടിശ്ശിക', month_collection:'മാസ പിരിവ്',
+    total_houses:'ആകെ വീടുകൾ', total_due:'ആകെ കുടിശ്ശിക', month_collection:'മാസ പിരിവ്',
     add_house:'വീട് ചേർക്കുക', edit_house:'വീട് എഡിറ്റ്', house_no:'വീട് നമ്പർ',
     name:'പേര്', phone:'ഫോൺ', monthly_amt:'മാസ തുക', members:'അംഗങ്ങൾ',
     save:'സേവ് ചെയ്യുക', cancel:'റദ്ദാക്കുക', delete:'നീക്കുക',
@@ -405,33 +367,30 @@ const T = {
     cash:'ക്യാഷ്', upi:'UPI', bank:'ബാങ്ക്', cheque:'ചെക്ക്',
     receipt:'രസീത്', print:'പ്രിന്റ്', share:'ഷെയർ',
     paid:'അടച്ചു', due:'കുടിശ്ശിക', no_data:'ഡാറ്റ ഇല്ല',
-    months:'മാസങ്ങൾ', this_month:'ഈ മാസം', all:'എല്ലാം',
-    confirm:'സ്ഥിരീകരിക്കുക', are_you_sure:'ഉറപ്പാണോ?',
+    months:'മാസങ്ങൾ', all:'എല്ലാം',
+    are_you_sure:'ഉറപ്പാണോ?',
     total:'ആകെ', balance:'ബാലൻസ്', income:'വരവ്', expense:'ചെലവ്',
     add_voucher:'വൗച്ചർ ചേർക്കുക', head:'ഇനം', type:'തരം',
-    in:'വരവ്', out:'ചെലവ്', voucher:'വൗച്ചർ',
+    in:'വരവ്', out:'ചെലവ്',
     settings_title:'സെറ്റിംഗ്സ്', mahal_name:'മഹല്ല് പേര്',
     backup:'ബാക്കപ്പ്', restore:'റസ്റ്റോർ', export_csv:'CSV എക്സ്പോർട്ട്',
     language:'ഭാഷ', malayalam:'മലയാളം', english:'English',
     role_president:'പ്രസിഡന്റ്', role_secretary:'സെക്രട്ടറി', role_treasurer:'ട്രഷറർ',
     role_collector:'കളക്ടർ', role_member:'അംഗം',
-    payment_added:'പേയ്മെന്റ് ചേർത്തു', house_added:'വീട് ചേർത്തു',
-    saved:'സേവ് ചെയ്തു', deleted:'നീക്കി', invalid:'അസാധുവായ ഡാറ്റ',
-    no_due:'കുടിശ്ശിക ഇല്ല', paid_full:'മുഴുവൻ അടച്ചു',
+    payment_added:'പേയ്മെന്റ് ചേർത്തു', saved:'സേവ് ചെയ്തു', deleted:'നീക്കി',
+    invalid:'അസാധുവായ ഡാറ്റ', no_due:'കുടിശ്ശിക ഇല്ല',
     receipt_no:'രസീത് നം.', month:'മാസം',
-    house_details:'വീടിന്റെ വിവരങ്ങൾ', payment_history:'പേയ്മെന്റ് ചരിത്രം',
-    pending:'ബാക്കി', clear:'ക്ലിയർ', paid_upto:'അടച്ചത്',
-    report_title:'റിപ്പോർട്ട്', monthly_report:'മാസ റിപ്പോർട്ട്',
-    total_income:'ആകെ വരവ്', total_expense:'ആകെ ചെലവ്',
+    payment_history:'പേയ്മെന്റ് ചരിത്രം',
+    pending:'ബാക്കി', paid_upto:'അടച്ചത്',
+    monthly_report:'മാസ റിപ്പോർട്ട്',
+    total_income:'ആകെ വരവ്',
     voucher_added:'വൗച്ചർ ചേർത്തു', login_failed:'PIN തെറ്റാണ്',
     welcome:'സ്വാഗതം', quick_actions:'പെട്ടെന്നുള്ള പ്രവർത്തനങ്ങൾ',
     recent_payments:'സമീപകാല പേയ്മെന്റുകൾ',
     no_houses:'വീടുകൾ ഇല്ല. ആദ്യത്തെ വീട് ചേർക്കുക.',
     no_payments:'പേയ്മെന്റുകൾ ഇല്ല',
     add_first_house:'ആദ്യത്തെ വീട് ചേർക്കുക',
-    back:'തിരികെ', view:'കാണുക', edit:'എഡിറ്റ്',
-    filter_all:'എല്ലാം', filter_due:'കുടിശ്ശിക', filter_paid:'അടച്ചവ',
-    whatsapp:'WhatsApp', call:'വിളിക്കുക',
+    back:'തിരികെ', call:'വിളിക്കുക'
   },
   en: {
     home:'Home', collect:'Collect', houses:'Houses', arrears:'Arrears',
@@ -439,8 +398,7 @@ const T = {
     audit:'Audit', more:'More', my_house:'My House', my_account:'My Account',
     search:'Search', search_ph:'House no / name...',
     login:'Login', logout:'Logout', pin:'PIN', select_user:'Select user',
-    dashboard:'Dashboard', total_houses:'Total Houses', total_collected:'This Month Collection',
-    total_due:'Total Arrears', month_collection:'Monthly Collection',
+    total_houses:'Total Houses', total_due:'Total Arrears', month_collection:'Monthly Collection',
     add_house:'Add House', edit_house:'Edit House', house_no:'House No',
     name:'Name', phone:'Phone', monthly_amt:'Monthly Amount', members:'Members',
     save:'Save', cancel:'Cancel', delete:'Delete',
@@ -448,33 +406,30 @@ const T = {
     cash:'Cash', upi:'UPI', bank:'Bank', cheque:'Cheque',
     receipt:'Receipt', print:'Print', share:'Share',
     paid:'Paid', due:'Due', no_data:'No data',
-    months:'Months', this_month:'This Month', all:'All',
-    confirm:'Confirm', are_you_sure:'Are you sure?',
+    months:'Months', all:'All',
+    are_you_sure:'Are you sure?',
     total:'Total', balance:'Balance', income:'Income', expense:'Expense',
     add_voucher:'Add Voucher', head:'Head', type:'Type',
-    in:'Income', out:'Expense', voucher:'Voucher',
+    in:'Income', out:'Expense',
     settings_title:'Settings', mahal_name:'Mahal Name',
     backup:'Backup', restore:'Restore', export_csv:'Export CSV',
     language:'Language', malayalam:'Malayalam', english:'English',
     role_president:'President', role_secretary:'Secretary', role_treasurer:'Treasurer',
     role_collector:'Collector', role_member:'Member',
-    payment_added:'Payment added', house_added:'House added',
-    saved:'Saved', deleted:'Deleted', invalid:'Invalid data',
-    no_due:'No due', paid_full:'Paid in full',
+    payment_added:'Payment added', saved:'Saved', deleted:'Deleted',
+    invalid:'Invalid data', no_due:'No due',
     receipt_no:'Receipt No.', month:'Month',
-    house_details:'House Details', payment_history:'Payment History',
-    pending:'Pending', clear:'Clear', paid_upto:'Paid upto',
-    report_title:'Report', monthly_report:'Monthly Report',
-    total_income:'Total Income', total_expense:'Total Expense',
+    payment_history:'Payment History',
+    pending:'Pending', paid_upto:'Paid upto',
+    monthly_report:'Monthly Report',
+    total_income:'Total Income',
     voucher_added:'Voucher added', login_failed:'Wrong PIN',
     welcome:'Welcome', quick_actions:'Quick Actions',
     recent_payments:'Recent Payments',
     no_houses:'No houses. Add the first house.',
     no_payments:'No payments',
     add_first_house:'Add first house',
-    back:'Back', view:'View', edit:'Edit',
-    filter_all:'All', filter_due:'Due', filter_paid:'Paid',
-    whatsapp:'WhatsApp', call:'Call',
+    back:'Back', call:'Call'
   }
 };
 const t = k => (T[state.lang] || T.ml)[k] || k;
@@ -497,7 +452,6 @@ function openModal(html){
 function closeModal(){
   $('#modal').classList.remove('on');
 }
-$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
 
 /* ---------- ROUTER ---------- */
 function go(path, replace=false){
@@ -507,34 +461,28 @@ function go(path, replace=false){
 }
 function navigate(path){ go(path); closeSide(); }
 
-window.addEventListener('popstate', render);
-
+/* ---------- ROUTE MATCHER ---------- */
 function matchRoute(path){
-  const routes = [
-    [/^\/login$/, () => screenLogin()],
-    [/^\/$/, () => isMember() ? screenMy() : screenHome()],
-    [/^\/my$/, () => screenMy()],
-    [/^\/collect$/, () => screenCollect()],
-    [/^\/collect\/(\d+)$/, m => screenCollect(+m[1])],
-    [/^\/receipt\/(\d+)$/, m => screenReceipt(+m[1])],
-    [/^\/houses$/, () => screenHouses()],
-    [/^\/house\/new$/, () => screenHouseForm(null)],
-    [/^\/house\/(\d+)$/, m => screenHouse(+m[1])],
-    [/^\/house\/(\d+)\/edit$/, m => screenHouseForm(+m[1])],
-    [/^\/arrears$/, () => screenArrears()],
-    [/^\/accounts$/, () => screenAccounts()],
-    [/^\/reports$/, () => screenReports()],
-    [/^\/settings$/, () => screenSettings()],
-    [/^\/audit$/, () => screenAudit()],
-  ];
-  for(const [re, fn] of routes){
-    const m = path.match(re);
-    if(m) return fn(m);
-  }
+  if(/^\/login$/.test(path)) return screenLogin();
+  if(/^\/$/.test(path)) return isMember() ? screenMy() : screenHome();
+  if(/^\/my$/.test(path)) return screenMy();
+  if(/^\/collect$/.test(path)) return screenCollect();
+  let m;
+  if((m = path.match(/^\/collect\/(\d+)$/))) return screenCollect(+m[1]);
+  if((m = path.match(/^\/receipt\/(\d+)$/))) return screenReceipt(+m[1]);
+  if(/^\/houses$/.test(path)) return screenHouses();
+  if(/^\/house\/new$/.test(path)) return screenHouseForm(null);
+  if((m = path.match(/^\/house\/(\d+)$/))) return screenHouse(+m[1]);
+  if((m = path.match(/^\/house\/(\d+)\/edit$/))) return screenHouseForm(+m[1]);
+  if(/^\/arrears$/.test(path)) return screenArrears();
+  if(/^\/accounts$/.test(path)) return screenAccounts();
+  if(/^\/reports$/.test(path)) return screenReports();
+  if(/^\/settings$/.test(path)) return screenSettings();
+  if(/^\/audit$/.test(path)) return screenAudit();
   return screenHome();
 }
 
-/* ---------- FRAME (header + nav) ---------- */
+/* ---------- FRAME ---------- */
 function renderFrame(){
   const top = $('#top'), side = $('#side'), nav = $('#nav');
   const path = state.route;
@@ -547,7 +495,6 @@ function renderFrame(){
     return;
   }
 
-  // Header
   const brand = `<a class="brand" href="/" onclick="navigate('/');return false">
     <span>PUTHANPALLI</span><span>MAHALLU</span></a>`;
 
@@ -569,7 +516,6 @@ function renderFrame(){
     `;
   }
 
-  // Sidebar
   const adminNav = [
     ['/', 'home', 'home'],
     ['/collect', 'collect', 'rupee'],
@@ -578,11 +524,11 @@ function renderFrame(){
     ['/accounts', 'accounts', 'book'],
     ['/reports', 'reports', 'chart'],
     ['/settings', 'settings', 'gear'],
-    ['/audit', 'audit', 'shield'],
+    ['/audit', 'audit', 'shield']
   ];
   const memberNav = [
     ['/', 'my_house', 'house'],
-    ['/my', 'my_account', 'user'],
+    ['/my', 'my_account', 'user']
   ];
   const items = isMember() ? memberNav : adminNav;
   const isOn = (href) => {
@@ -603,7 +549,6 @@ function renderFrame(){
     </div>
   `;
 
-  // Bottom nav
   if(isMember()){
     nav.innerHTML = memberNav.map(([href, key, ic]) => `
       <a href="${href}" class="${isOn(href)?'on':''}" onclick="navigate('${href}');return false">
@@ -616,7 +561,7 @@ function renderFrame(){
       ['/collect', 'collect', 'rupee'],
       ['/houses', 'houses', 'house'],
       ['/arrears', 'arrears', 'alert'],
-      ['/more', 'more', 'more'],
+      ['/more', 'more', 'more']
     ];
     nav.innerHTML = bottom.map(([href, key, ic]) => {
       let on = href === '/more' ? /^\/(settings|audit|reports|accounts)/.test(path) : isOn(href);
@@ -642,10 +587,13 @@ function logout(){
 
 /* ---------- RENDER ---------- */
 function render(){
-  const path = location.pathname + location.search;
-  const [p, q] = path.split('?');
+  const full = location.pathname + location.search;
+  const [p, q] = full.split('?');
   state.route = p;
-  state.query = Object.fromEntries(new URLSearchParams(q||''));
+  state.query = {};
+  if(q){
+    new URLSearchParams(q).forEach((v,k)=>{ state.query[k] = v; });
+  }
   renderFrame();
   const main = $('#main');
   main.innerHTML = '';
@@ -672,13 +620,15 @@ function screenLogin(){
         </div>
         <h1>${esc(db.mahalName)}</h1>
         <p class="muted">${t('select_user')}</p>
+        <label>${t('select_user')}</label>
         <select id="loginUser">
-          ${users.map(u => `<option value="${u.id}">${esc(u.name)} </option>`).join('')}
+          ${users.map(u => `<option value="${u.id}">${esc(u.name)} — ${t('role_'+u.role)}</option>`).join('')}
         </select>
         <label>${t('pin')}</label>
         <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
         <button class="btn block mt" onclick="doLogin()">${t('login')}</button>
-        </div>
+        <p class="muted mt" style="font-size:12px">Demo PIN: 1111 (president), 2222, 3333, 4444, 5555</p>
+      </div>
     </div>
   `;
   $('#loginPin').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
@@ -695,52 +645,29 @@ function doLogin(){
   localStorage.setItem('mh_lang', state.lang);
   audit('login', u.name+' logged in');
   saveDB();
-  go(isMember() ? '/' : '/', true);
+  go('/', true);
 }
 
-/* ---------- HOME (Admin Dashboard) ---------- */
+/* ---------- HOME ---------- */
 function screenHome(){
   const cur = currentMonth();
   const houses = db.houses;
-  const totalHouses = houses.length;
-
-  // This month collection
-  const monthPay = db.payments.filter(p => p.month === cur);
-  const monthTotal = monthPay.reduce((s,p) => s + p.amount, 0);
-
-  // Total due (all months up to current)
+  const monthTotal = db.payments.filter(p => p.month === cur).reduce((s,p) => s + p.amount, 0);
   let totalDue = 0;
   houses.forEach(h => { totalDue += houseDue(h); });
-
-  // Recent payments
   const recent = [...db.payments].sort((a,b) => b.id - a.id).slice(0, 5);
 
   $('#main').innerHTML = `
-    <div class="mb" style="display:flex;align-items:center;gap:10px">
-      <div>
-        <h1 style="margin:0">${t('welcome')}, ${esc(state.me.name)}</h1>
-        <div class="muted">${monthLabel(cur)}</div>
-      </div>
-      <div class="sp"></div>
+    <div class="mb">
+      <h1 style="margin:0">${t('welcome')}, ${esc(state.me.name)}</h1>
+      <div class="muted">${monthLabel(cur)}</div>
     </div>
 
     <div class="grid g2 mb">
-      <div class="stat">
-        <span class="lbl">${t('total_houses')}</span>
-        <span class="val">${totalHouses}</span>
-      </div>
-      <div class="stat info">
-        <span class="lbl">${t('month_collection')}</span>
-        <span class="val">${formatINR(monthTotal)}</span>
-      </div>
-      <div class="stat ${totalDue>0?'warn':''}">
-        <span class="lbl">${t('total_due')}</span>
-        <span class="val">${formatINR(totalDue)}</span>
-      </div>
-      <div class="stat">
-        <span class="lbl">${t('total_income')}</span>
-        <span class="val">${formatINR(voucherTotal('in'))}</span>
-      </div>
+      <div class="stat"><span class="lbl">${t('total_houses')}</span><span class="val">${houses.length}</span></div>
+      <div class="stat info"><span class="lbl">${t('month_collection')}</span><span class="val">${formatINR(monthTotal)}</span></div>
+      <div class="stat ${totalDue>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(totalDue)}</span></div>
+      <div class="stat"><span class="lbl">${t('total_income')}</span><span class="val">${formatINR(voucherTotal('in'))}</span></div>
     </div>
 
     <div class="card">
@@ -777,10 +704,8 @@ function screenCollect(houseId){
   const selected = houseId ? db.houses.find(h => h.id === houseId) : null;
 
   if(selected){
-    // Payment form for one house
     const due = houseDue(selected);
     const months = pendingMonths(selected);
-    const defaultAmt = selected.monthly;
     $('#main').innerHTML = `
       <a class="back" href="#" onclick="navigate('/collect');return false">${icon('back')} ${t('back')}</a>
       <div class="card">
@@ -811,14 +736,13 @@ function screenCollect(houseId){
         <label>${t('date')}</label>
         <input id="payDate" type="date" value="${todayIST()}">
         <label>${t('note')}</label>
-        <input id="payNote" type="text" placeholder="">
+        <input id="payNote" type="text">
         <button class="btn block mt" onclick="savePayment(${selected.id})">${icon('check')} ${t('pay')}</button>
       </div>
     `;
     return;
   }
 
-  // List all houses with due
   const search = (state.query.q || '').toLowerCase();
   const list = houses.filter(h => !search || h.no.toLowerCase().includes(search) || h.name.toLowerCase().includes(search));
 
@@ -832,7 +756,6 @@ function screenCollect(houseId){
     <div class="card tight">
       ${list.length ? `<div class="list">${list.map(h => {
         const due = houseDue(h);
-        const paidThis = db.payments.filter(p => p.houseId === h.id && p.month === cur).reduce((s,p)=>s+p.amount,0);
         return `<div class="it" onclick="navigate('/collect/${h.id}')">
           <div class="ic">${icon('house')}</div>
           <div class="tx">
@@ -860,15 +783,9 @@ function savePayment(houseId){
 
   db.seq.payment++;
   const pay = {
-    id: db.seq.payment,
-    houseId,
-    month,
-    amount: amt,
-    mode,
-    date,
-    note,
+    id: db.seq.payment, houseId, month, amount: amt, mode, date, note,
     receiptNo: 'R' + String(db.seq.payment).padStart(5,'0'),
-    createdAt: new Date().toISOString(),
+    createdAt: new Date().toISOString()
   };
   db.payments.push(pay);
   audit('payment', `${h.name} ${formatINR(amt)} for ${month}`);
@@ -883,7 +800,6 @@ function screenReceipt(id){
   if(!p){ toast(t('invalid'),'err'); navigate('/'); return; }
   const h = db.houses.find(x => x.id === p.houseId);
   const due = h ? houseDue(h) : 0;
-  const upiData = `${db.mahalName}|${p.receiptNo}|${formatINR(p.amount)}|${p.month}`;
 
   $('#main').innerHTML = `
     <a class="back" href="#" onclick="history.back();return false">${icon('back')} ${t('back')}</a>
@@ -905,11 +821,9 @@ function screenReceipt(id){
       <div class="line"></div>
       <div class="center muted" style="font-size:11px">
         ${t('total_due')}: ${formatINR(due)}<br>
-        ${t('paid_upto')}: ${paidUpto(h)}<br>
-        <br>${esc(upiData)}
+        ${t('paid_upto')}: ${paidUpto(h)}
       </div>
     </div>
-
     <div class="grid g2 mt" style="max-width:420px;margin:14px auto 0">
       <button class="btn" onclick="window.print()">${icon('print')} ${t('print')}</button>
       <button class="btn sec" onclick="shareReceipt(${p.id})">${icon('share')} ${t('share')}</button>
@@ -923,7 +837,7 @@ function shareReceipt(id){
   const text = `${db.mahalName}\n${t('receipt')}: ${p.receiptNo}\n${h?.name} (${h?.no})\n${monthLabel(p.month)}\n${formatINR(p.amount)}\n${fmtDate(p.date)}`;
   if(navigator.share){
     navigator.share({title: 'Receipt', text}).catch(()=>{});
-  } else {
+  } else if(navigator.clipboard){
     navigator.clipboard.writeText(text).then(()=> toast('Copied', 'ok'));
   }
 }
@@ -932,7 +846,6 @@ function shareReceipt(id){
 function screenHouses(){
   const search = (state.query.q || '').toLowerCase();
   const list = db.houses.filter(h => !search || h.no.toLowerCase().includes(search) || h.name.toLowerCase().includes(search) || (h.phone||'').includes(search));
-  const cur = currentMonth();
 
   $('#main').innerHTML = `
     <div class="mb" style="display:flex;align-items:center;gap:10px">
@@ -1017,7 +930,7 @@ function quickPay(houseId, month){
   const pay = {
     id: db.seq.payment, houseId, month, amount: h.monthly,
     mode:'cash', date: todayIST(), note:'', receiptNo:'R'+String(db.seq.payment).padStart(5,'0'),
-    createdAt: new Date().toISOString(),
+    createdAt: new Date().toISOString()
   };
   db.payments.push(pay);
   audit('payment', `${h.name} ${formatINR(h.monthly)} for ${month}`);
@@ -1060,7 +973,7 @@ function saveHouse(id){
   if(!no || !name || !monthly){ toast(t('invalid'),'err'); return; }
   if(id){
     const h = db.houses.find(x => x.id === id);
-    Object.assign(h, {no, name, phone, monthly, members});
+    if(h) Object.assign(h, {no, name, phone, monthly, members});
     audit('house', 'Edited '+name);
   } else {
     const nid = Math.max(0, ...db.houses.map(x => x.id)) + 1;
@@ -1084,7 +997,6 @@ function deleteHouse(id){
 
 /* ---------- ARREARS ---------- */
 function screenArrears(){
-  const cur = currentMonth();
   const rows = db.houses.map(h => ({h, due: houseDue(h), months: pendingMonths(h)}))
     .filter(r => r.due > 0).sort((a,b) => b.due - a.due);
   const totalDue = rows.reduce((s,r) => s + r.due, 0);
@@ -1112,7 +1024,7 @@ function screenArrears(){
   `;
 }
 
-/* ---------- ACCOUNTS (Vouchers) ---------- */
+/* ---------- ACCOUNTS ---------- */
 function voucherTotal(type){
   return db.vouchers.filter(v => v.type === type).reduce((s,v) => s + v.amount, 0);
 }
@@ -1156,7 +1068,7 @@ function openVoucherModal(){
       <option value="out">${t('out')}</option>
     </select>
     <label>${t('head')}</label>
-    <input id="vHead" placeholder="${t('head')}">
+    <input id="vHead">
     <label>${t('amount')} (₹)</label>
     <input id="vAmount" type="text" inputmode="decimal">
     <label>${t('date')}</label>
@@ -1188,7 +1100,6 @@ function saveVoucher(){
 /* ---------- REPORTS ---------- */
 function screenReports(){
   const cur = currentMonth();
-  // Monthly summary for last 12 months
   const months = [];
   for(let i=11; i>=0; i--) months.push(addMonths(cur, -i));
   const monthly = months.map(m => {
@@ -1273,7 +1184,7 @@ function exportJSON(){
   const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `puthanpalli-backup-${todayIST()}.json`;
+  a.download = `PUTHANPALLI-backup-${todayIST()}.json`;
   a.click();
   toast(t('saved'), 'ok');
 }
@@ -1366,11 +1277,8 @@ function screenMy(){
 /* ============================================================
    CORE CALCULATIONS
    ============================================================ */
-
-/* Months owed by a house up to current month (assuming start = first payment or 12 months ago) */
 function pendingMonths(h){
   const cur = currentMonth();
-  // find earliest month: min(12 months ago, first payment month)
   let start = addMonths(cur, -11);
   const pays = db.payments.filter(p => p.houseId === h.id);
   if(pays.length){
@@ -1386,20 +1294,14 @@ function pendingMonths(h){
   }
   return out;
 }
-
-/* Total due for a house (sum of pending months * monthly) */
 function houseDue(h){
-  const months = pendingMonths(h);
-  return months.length * h.monthly;
+  return pendingMonths(h).length * h.monthly;
 }
-
-/* Last paid month label */
 function paidUpto(h){
   const pays = db.payments.filter(p => p.houseId === h.id).map(p => p.month).sort();
   if(!pays.length) return '—';
   return monthLabel(pays[pays.length-1]);
 }
-
 function callHouse(phone){
   if(!phone){ toast(t('invalid'),'err'); return; }
   location.href = 'tel:' + phone;
@@ -1419,15 +1321,20 @@ function boot(){
   render();
 }
 
-/* expose functions to global (for inline onclick) */
+/* ---------- EVENT LISTENERS ---------- */
+window.addEventListener('popstate', render);
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+/* ---------- EXPOSE TO GLOBAL ---------- */
 Object.assign(window, {
   navigate, go, render, boot, toast, closeModal,
   doLogin, logout, switchLang, openSide, closeSide,
-  screenHouseForm, saveHouse, deleteHouse, savePayment, shareReceipt,
+  saveHouse, deleteHouse, savePayment, shareReceipt,
   openVoucherModal, saveVoucher, saveSettings, setLang,
-  exportJSON, restoreJSON, exportCSV, callHouse, quickPay,
+  exportJSON, restoreJSON, exportCSV, callHouse, quickPay
 });
 
+/* ---------- START ---------- */
 boot();
 </script>
 </body>
