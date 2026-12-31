@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3E5530">
-<title>SHABAB MAHALLU</title>
+<title>PUTHANPALLI MAHALLU</title>
 <style>
 :root{
   --green:#3E5530; --green2:#2f4224; --bg:#f4f5f0; --card:#fff;
@@ -276,7 +276,7 @@ label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font
 
 <script>
 /* ============================================================
-   SHABAB MAHALLU — Full Single-File App
+   PUTHANPALLI MAHALLU — Full Single-File App
    Data stored in localStorage (offline)
    ============================================================ */
 
@@ -328,13 +328,13 @@ const fmtDate = d => {
 };
 
 /* ---------- STORE (localStorage) ---------- */
-const DB_KEY = 'shabab_mahallu_v1';
+const DB_KEY = 'PUTHANPALLI_mahallu_v1';
 let db = null;
 function loadDB(){
   try{ db = JSON.parse(localStorage.getItem(DB_KEY)); }catch{ db = null; }
   if(!db){
     db = {
-      mahalName: 'ശബാബ് മഹല്ല്',
+      mahalName: 'പുത്തന്‍പള്ളി മഹല്ല്',
       users: [
         {id:1, name:'പ്രസിഡന്റ്', role:'president', pin:'1111', lang:'ml'},
         {id:2, name:'സെക്രട്ടറി', role:'secretary', pin:'2222', lang:'ml'},
@@ -549,7 +549,7 @@ function renderFrame(){
 
   // Header
   const brand = `<a class="brand" href="/" onclick="navigate('/');return false">
-    <span>SHABAB</span><span>MAHALLU</span></a>`;
+    <span>PUTHANPALLI</span><span>MAHALLU</span></a>`;
 
   if(isMember()){
     top.innerHTML = `
@@ -672,15 +672,13 @@ function screenLogin(){
         </div>
         <h1>${esc(db.mahalName)}</h1>
         <p class="muted">${t('select_user')}</p>
-        <label>${t('select_user')}</label>
         <select id="loginUser">
-          ${users.map(u => `<option value="${u.id}">${esc(u.name)} — ${t('role_'+u.role)}</option>`).join('')}
+          ${users.map(u => `<option value="${u.id}">${esc(u.name)} </option>`).join('')}
         </select>
         <label>${t('pin')}</label>
         <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
         <button class="btn block mt" onclick="doLogin()">${t('login')}</button>
-        <p class="muted mt" style="font-size:12px">Demo PIN: 1111 (president), 2222, 3333, 4444, 5555</p>
-      </div>
+        </div>
     </div>
   `;
   $('#loginPin').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
@@ -1275,7 +1273,7 @@ function exportJSON(){
   const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `shabab-backup-${todayIST()}.json`;
+  a.download = `PUTHANPALLI-backup-${todayIST()}.json`;
   a.click();
   toast(t('saved'), 'ok');
 }
