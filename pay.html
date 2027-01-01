@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3E5530">
+<title>PUTHANPALLI MAHALLU</title>
+<style>
+:root{
+  --green:#3E5530; --green2:#2f4224; --bg:#f4f5f0; --card:#fff;
+  --text:#1c2416; --muted:#6b7565; --line:#e0e4d8; --red:#c0392b;
+  --blue:#1e5aa8; --amber:#b8860b; --radius:14px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;
+  background:var(--bg); color:var(--text); font-size:15px; line-height:1.5;
+  padding-bottom:70px;
+}
+body.bare{padding-bottom:0}
+h1,h2,h3{margin:0 0 10px; line-height:1.25}
+h1{font-size:20px} h2{font-size:17px} h3{font-size:15px}
+a{color:var(--green); text-decoration:none}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+input,select,textarea{
+  font-family:inherit; font-size:15px; width:100%; padding:11px 12px;
+  border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--text);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--green); box-shadow:0 0 0 3px rgba(62,85,48,.12)}
+label{display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; font-weight:600}
+.row{display:flex; gap:10px} .row>*{flex:1}
+.sp{flex:1}
+
+#top{
+  position:sticky; top:0; z-index:50; background:var(--green); color:#fff;
+  display:flex; align-items:center; gap:10px; padding:10px 14px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  box-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+#top .brand{display:flex; align-items:center; gap:8px; color:#fff; font-weight:800; letter-spacing:.5px}
+#top .brand span{font-size:13px; opacity:.9}
+.tbtn{
+  background:rgba(255,255,255,.15); border:0; color:#fff; width:38px; height:38px;
+  border-radius:10px; display:grid; place-items:center; flex:none;
+}
+.tbtn:hover{background:rgba(255,255,255,.25)}
+.tbtn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.topsearch{flex:1; max-width:340px; position:relative; display:none}
+.topsearch input{
+  background:rgba(255,255,255,.16); border:0; color:#fff; padding:9px 12px 9px 36px;
+  border-radius:10px; font-size:14px;
+}
+.topsearch input::placeholder{color:rgba(255,255,255,.7)}
+.topsearch svg{position:absolute; left:10px; top:50%; transform:translateY(-50%); width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2}
+@media(min-width:720px){.topsearch{display:block}}
+
+#side{
+  position:fixed; left:0; top:0; bottom:0; width:240px; background:var(--card);
+  border-right:1px solid var(--line); z-index:60; padding:16px 10px;
+  transform:translateX(-100%); transition:transform .2s ease;
+  display:flex; flex-direction:column; gap:2px; overflow-y:auto;
+  padding-top:calc(16px + env(safe-area-inset-top));
+}
+#side.open{transform:none; box-shadow:4px 0 24px rgba(0,0,0,.2)}
+#side a{
+  display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:10px;
+  color:var(--text); font-weight:500;
+}
+#side a.on{background:rgba(62,85,48,.1); color:var(--green); font-weight:700}
+#side a svg{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+#side .foot{margin-top:auto; padding:12px; font-size:12px; color:var(--muted); border-top:1px solid var(--line)}
+#scrim{position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:55; display:none}
+#scrim.on{display:block}
+@media(min-width:900px){
+  #side{transform:none; box-shadow:none}
+  body{padding-left:240px}
+  body.bare{padding-left:0}
+  #nav{display:none !important}
+}
+
+#nav{
+  position:fixed; bottom:0; left:0; right:0; z-index:50; background:var(--card);
+  border-top:1px solid var(--line); display:flex;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+#nav a{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:8px 2px 6px; color:var(--muted); font-size:10.5px; font-weight:600;
+}
+#nav a.on{color:var(--green)}
+#nav a svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+#main{padding:14px; max-width:1100px; margin:0 auto}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:16px;
+  box-shadow:var(--shadow); margin-bottom:14px;
+}
+.card.tight{padding:12px}
+.grid{display:grid; gap:12px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.grid.g3{grid-template-columns:repeat(2,1fr)}}
+.stat{
+  background:var(--card); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:4px;
+}
+.stat .lbl{font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.3px}
+.stat .val{font-size:22px; font-weight:800; color:var(--green)}
+.stat.warn .val{color:var(--red)}
+.stat.info .val{color:var(--blue)}
+
+.btn{
+  background:var(--green); color:#fff; border:0; padding:11px 18px; border-radius:10px;
+  font-weight:700; display:inline-flex; align-items:center; gap:7px; justify-content:center;
+}
+.btn:hover{background:var(--green2)}
+.btn.sec{background:#eef1e8; color:var(--text)}
+.btn.sec:hover{background:#e2e7d8}
+.btn.danger{background:var(--red)}
+.btn.sm{padding:7px 12px; font-size:13px; border-radius:8px}
+.btn.block{width:100%}
+.btn svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+
+.pill{
+  display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px;
+  font-weight:700; background:#eef1e8; color:var(--muted);
+}
+
+.list{display:flex; flex-direction:column}
+.list .it{
+  display:flex; align-items:center; gap:12px; padding:12px 4px;
+  border-bottom:1px solid var(--line); cursor:pointer;
+}
+.list .it:last-child{border-bottom:0}
+.list .it:hover{background:#fafbf7}
+.list .it .ic{
+  width:38px; height:38px; border-radius:10px; background:#eef1e8; color:var(--green);
+  display:grid; place-items:center; flex:none;
+}
+.list .it .ic svg{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.list .it .tx{flex:1; min-width:0}
+.list .it .tx b{display:block; font-weight:600; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.list .it .tx small{color:var(--muted); font-size:12.5px}
+.list .it .amt{font-weight:800; font-size:14.5px; white-space:nowrap}
+.list .it .amt.due{color:var(--red)}
+.list .it .amt.paid{color:var(--green)}
+
+.empty{text-align:center; padding:40px 20px; color:var(--muted)}
+.empty svg{width:48px; height:48px; stroke:var(--line); fill:none; stroke-width:1.5; margin-bottom:10px}
+
+.tabs{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:12px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  background:#eef1e8; border:0; padding:8px 14px; border-radius:999px; font-weight:600;
+  font-size:13.5px; white-space:nowrap; color:var(--muted);
+}
+
+.toast{
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:#1c2416; color:#fff; padding:11px 18px; border-radius:999px;
+  font-size:14px; font-weight:600; z-index:200; opacity:0; transition:all .25s;
+  pointer-events:none; white-space:nowrap; max-width:90vw; overflow:hidden; text-overflow:ellipsis;
+}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--red)}
+.toast.ok{background:#2d6a1f}
+
+.modal{
+  position:fixed; inset:0; z-index:150; background:rgba(0,0,0,.5);
+  display:none; align-items:center; justify-content:center; padding:16px;
+}
+.modal.on{display:flex}
+.modal .box{
+  background:#fff; border-radius:16px; width:100%; max-width:420px;
+  max-height:85vh; overflow-y:auto; padding:20px;
+}
+.modal .box h2{margin-bottom:14px}
+
+.back{display:inline-flex; align-items:center; gap:6px; color:var(--green); font-weight:700; margin-bottom:12px; font-size:14px}
+.back svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+
+.receipt{
+  background:#fff; border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+  max-width:420px; margin:0 auto; font-family:"Courier New",monospace;
+}
+.receipt h2{text-align:center; font-size:16px; letter-spacing:1px}
+.receipt .line{border-top:1px dashed #bbb; margin:10px 0}
+.receipt table{width:100%; font-size:13px; border-collapse:collapse}
+.receipt table td{padding:3px 0; vertical-align:top}
+.receipt table td:last-child{text-align:right; font-weight:700}
+.receipt .tot{font-size:16px; font-weight:900; text-align:center; padding:8px 0}
+
+.hide{display:none !important}
+.center{text-align:center}
+.muted{color:var(--muted); font-size:13px}
+.mt{margin-top:12px} .mb{margin-bottom:12px}
+.login-hint{
+  background:#f8f9f5; border:1px solid var(--line); border-radius:10px;
+  padding:10px 12px; font-size:12px; color:var(--muted); margin-top:14px; text-align:left;
+}
+.login-hint b{color:var(--text)}
+.login-hint code{
+  background:#eef1e8; padding:1px 5px; border-radius:4px; font-size:11px;
+  color:var(--green); font-weight:700;
+}
+.loading{text-align:center; padding:40px; color:var(--muted)}
+</style>
+</head>
+<body class="bare">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M5 20V12a7 7 0 0114 0v8M3 20h18M12 2v3M9 20v-4a3 3 0 016 0v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 9h10M7 4c7 0 7 9 0 9l8 8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4M8 7h7M8 11h5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M4 4h16"/></symbol>
+</svg>
+
+<header id="top"></header>
+<nav id="side"></nav>
+<div id="scrim" onclick="closeSide()"></div>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+// ============================================================
+// 1. API കോൺഫിഗറേഷൻ (Google Apps Script Web App URL)
+// ============================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbwZFSCfs44wWHHIDEBIruYlLKvVIHNj58BuYU9qh_SIdIzyvnh3RHm2CIW-i7sSpzp0iQ/exec';
+const API_TOKEN = 'PUTHANPALLI_SECRET'; // Apps Script-ലെ അതേ ടോക്കൺ
+
+// ============================================================
+// 2. യൂട്ടിലിറ്റി ഫംഗ്ഷനുകൾ
+// ============================================================
+function icon(name, cls){
+  return '<svg class="'+(cls||'')+'"><use href="#i-'+name+'"></use></svg>';
+}
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const parseRupees = s => {
+  if(s==null) return null;
+  let t = String(s).replace(/[₹,\s]/g,'').replace(/^rs\.?/i,'');
+  if(!/^\d{1,10}(\.\d{0,2})?$/.test(t)) return null;
+  const [a,b] = t.split('.');
+  return parseInt(a,10)*100 + (b ? parseInt((b+'0').slice(0,2),10) : 0);
+};
+const groupIndian = n => {
+  const s = String(n);
+  if(s.length <= 3) return s;
+  return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',') + ',' + s.slice(-3);
+};
+const formatINR = (paise, opts={}) => {
+  paise = Math.round(Number(paise)||0);
+  const neg = paise < 0, r = Math.abs(paise);
+  const rup = Math.floor(r/100), p = r%100;
+  return (neg?'-':'') + (opts.symbol===false?'':'₹') + groupIndian(rup) + (p||opts.paise?'.'+String(p).padStart(2,'0'):'');
+};
+const todayIST = () => new Date(Date.now() + 330*60000).toISOString().slice(0,10);
+const currentMonth = () => todayIST().slice(0,7);
+const addMonths = (ym, n) => {
+  let [y,m] = ym.split('-').map(Number);
+  m += n; y += Math.floor((m-1)/12); m = ((m-1)%12+12)%12+1;
+  return y+'-'+String(m).padStart(2,'0');
+};
+const monthLabel = ym => {
+  const [y,m] = ym.split('-').map(Number);
+  const names = ['ജനു','ഫെബ്രു','മാർ','ഏപ്രി','മേയ്','ജൂൺ','ജൂലൈ','ഓഗ','സെപ്','ഒക്ടോ','നവം','ഡിസം'];
+  return names[m-1]+' '+y;
+};
+const fmtDate = d => {
+  if(!d) return '';
+  const [y,m,dd] = String(d).split('-');
+  return dd+'/'+m+'/'+y;
+};
+function normalizeUsername(s){
+  return String(s||'').toLowerCase().trim().replace(/[\s\-_]/g,'');
+}
+
+// ============================================================
+// 3. API ലേയർ (Google Sheets)
+// ============================================================
+async function apiCall(action, payload = {}) {
+  const body = JSON.stringify({ token: API_TOKEN, action, ...payload });
+  // GET + query string ഉപയോഗിക്കുന്നത് CORS പ്രശ്നങ്ങൾ ഒഴിവാക്കാൻ സഹായിക്കും
+  const url = API_URL + '?token=' + encodeURIComponent(API_TOKEN) + '&action=' + encodeURIComponent(action);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || 'API error');
+    return json;
+  } catch (err) {
+    console.error('API error:', err);
+    throw err;
+  }
+}
+
+// ============================================================
+// 4. ഡാറ്റ ലോഡ്
+// ============================================================
+let db = { mahalName: 'പുത്തൻപള്ളി മഹല്ല്', houses: [], payments: [], vouchers: [], audit: [], seq: {payment:0, voucher:0} };
+
+async function loadDB() {
+  const res = await apiCall('loadAll');
+  db.houses = res.data.houses || [];
+  db.payments = res.data.payments || [];
+  db.vouchers = res.data.vouchers || [];
+  db.audit = res.data.audit || [];
+  db.seq = res.data.seq || {payment:0, voucher:0};
+  return db;
+}
+async function saveDB(){ /* Supabase/Sheets-ൽ ഓരോരോ ആക്ഷനും നേരിട്ട് സേവ് ചെയ്യുന്നു */ }
+async function audit(action, detail){
+  try { await apiCall('addAudit', { user_name: state.me?.name || 'system', action, detail }); } catch(e){}
+}
+
+// ============================================================
+// 5. ഭാഷ
+// ============================================================
+const state = { me: null, lang: 'ml', route: '/', query: {} };
+const isMember = () => state.me?.role === 'member';
+
+const T = {
+  ml: {
+    home:'ഹോം', collect:'പിരിവ്', houses:'വീടുകൾ', arrears:'കുടിശ്ശിക',
+    accounts:'അക്കൗണ്ട്സ്', reports:'റിപ്പോർട്ട്', settings:'സെറ്റിംഗ്സ്',
+    audit:'ഓഡിറ്റ്', more:'കൂടുതൽ', my_house:'എന്റെ വീട്', my_account:'എന്റെ അക്കൗണ്ട്',
+    search:'തിരയുക', search_ph:'വീട് നമ്പർ / പേര്...',
+    login:'ലോഗിൻ', logout:'ലോഗൗട്ട്', pin:'പാസ്വേഡ്',
+    username:'യൂസർനെയിം', username_ph:'ഉദാ: H-001 അല്ലെങ്കിൽ president',
+    password_ph:'ഫോൺ നമ്പർ അല്ലെങ്കിൽ PIN',
+    total_houses:'ആകെ വീടുകൾ', total_due:'ആകെ കുടിശ്ശിക', month_collection:'മാസ പിരിവ്',
+    add_house:'വീട് ചേർക്കുക', edit_house:'വീട് എഡിറ്റ്', house_no:'വീട് നമ്പർ',
+    holder_name:'വീട്ടുകാരന്റെ പേര്', house_name:'വീടിന്റെ പേര് (തറവാട്)',
+    name:'പേര്', phone:'ഫോൺ', monthly_amt:'മാസ തുക', members:'അംഗങ്ങൾ',
+    save:'സേവ് ചെയ്യുക', cancel:'റദ്ദാക്കുക', delete:'നീക്കുക',
+    pay:'പണം അടയ്ക്കുക', amount:'തുക', mode:'രീതി', date:'തീയതി', note:'കുറിപ്പ്',
+    cash:'ക്യാഷ്', upi:'UPI', bank:'ബാങ്ക്', cheque:'ചെക്ക്',
+    receipt:'രസീത്', print:'പ്രിന്റ്', share:'ഷെയർ',
+    paid:'അടച്ചു', due:'കുടിശ്ശിക', no_data:'ഡാറ്റ ഇല്ല',
+    months:'മാസങ്ങൾ', all:'എല്ലാം',
+    are_you_sure:'ഉറപ്പാണോ?',
+    total:'ആകെ', balance:'ബാലൻസ്', income:'വരവ്', expense:'ചെലവ്',
+    add_voucher:'വൗച്ചർ ചേർക്കുക', head:'ഇനം', type:'തരം',
+    in:'വരവ്', out:'ചെലവ്',
+    settings_title:'സെറ്റിംഗ്സ്', mahal_name:'മഹല്ല് പേര്',
+    backup:'ബാക്കപ്പ്', restore:'റസ്റ്റോർ', export_csv:'CSV എക്സ്പോർട്ട്',
+    language:'ഭാഷ', malayalam:'മലയാളം', english:'English',
+    role_president:'പ്രസിഡന്റ്', role_secretary:'സെക്രട്ടറി', role_treasurer:'ട്രഷറർ',
+    role_collector:'കളക്ടർ', role_member:'അംഗം',
+    payment_added:'പേയ്മെന്റ് ചേർത്തു', saved:'സേവ് ചെയ്തു', deleted:'നീക്കി',
+    invalid:'അസാധുവായ ഡാറ്റ', no_due:'കുടിശ്ശിക ഇല്ല',
+    receipt_no:'രസീത് നം.', month:'മാസം',
+    payment_history:'പേയ്മെന്റ് ചരിത്രം',
+    pending:'ബാക്കി', paid_upto:'അടച്ചത്',
+    monthly_report:'മാസ റിപ്പോർട്ട്',
+    total_income:'ആകെ വരവ്',
+    voucher_added:'വൗച്ചർ ചേർത്തു', login_failed:'യൂസർനെയിം അല്ലെങ്കിൽ പാസ്വേഡ് തെറ്റാണ്',
+    welcome:'സ്വാഗതം', quick_actions:'പെട്ടെന്നുള്ള പ്രവർത്തനങ്ങൾ',
+    recent_payments:'സമീപകാല പേയ്മെന്റുകൾ',
+    no_houses:'വീടുകൾ ഇല്ല. ആദ്യത്തെ വീട് ചേർക്കുക.',
+    no_payments:'പേയ്മെന്റുകൾ ഇല്ല',
+    add_first_house:'ആദ്യത്തെ വീട് ചേർക്കുക',
+    back:'തിരികെ', call:'വിളിക്കുക',
+    loading:'ലോഡ് ചെയ്യുന്നു...'
+  },
+  en: {
+    home:'Home', collect:'Collect', houses:'Houses', arrears:'Arrears',
+    accounts:'Accounts', reports:'Reports', settings:'Settings',
+    audit:'Audit', more:'More', my_house:'My House', my_account:'My Account',
+    search:'Search', search_ph:'House no / name...',
+    login:'Login', logout:'Logout', pin:'Password',
+    username:'Username', username_ph:'e.g. H-001 or president',
+    password_ph:'Phone number or PIN',
+    total_houses:'Total Houses', total_due:'Total Arrears', month_collection:'Monthly Collection',
+    add_house:'Add House', edit_house:'Edit House', house_no:'House No',
+    holder_name:'Holder Name', house_name:'House Name (Tharavad)',
+    name:'Name', phone:'Phone', monthly_amt:'Monthly Amount', members:'Members',
+    save:'Save', cancel:'Cancel', delete:'Delete',
+    pay:'Pay', amount:'Amount', mode:'Mode', date:'Date', note:'Note',
+    cash:'Cash', upi:'UPI', bank:'Bank', cheque:'Cheque',
+    receipt:'Receipt', print:'Print', share:'Share',
+    paid:'Paid', due:'Due', no_data:'No data',
+    months:'Months', all:'All',
+    are_you_sure:'Are you sure?',
+    total:'Total', balance:'Balance', income:'Income', expense:'Expense',
+    add_voucher:'Add Voucher', head:'Head', type:'Type',
+    in:'Income', out:'Expense',
+    settings_title:'Settings', mahal_name:'Mahal Name',
+    backup:'Backup', restore:'Restore', export_csv:'Export CSV',
+    language:'Language', malayalam:'Malayalam', english:'English',
+    role_president:'President', role_secretary:'Secretary', role_treasurer:'Treasurer',
+    role_collector:'Collector', role_member:'Member',
+    payment_added:'Payment added', saved:'Saved', deleted:'Deleted',
+    invalid:'Invalid data', no_due:'No due',
+    receipt_no:'Receipt No.', month:'Month',
+    payment_history:'Payment History',
+    pending:'Pending', paid_upto:'Paid upto',
+    monthly_report:'Monthly Report',
+    total_income:'Total Income',
+    voucher_added:'Voucher added', login_failed:'Wrong username or password',
+    welcome:'Welcome', quick_actions:'Quick Actions',
+    recent_payments:'Recent Payments',
+    no_houses:'No houses. Add the first house.',
+    no_payments:'No payments',
+    add_first_house:'Add first house',
+    back:'Back', call:'Call',
+    loading:'Loading...'
+  }
+};
+const t = k => (T[state.lang] || T.ml)[k] || k;
+
+// ============================================================
+// 6. Toast / Modal / Routing
+// ============================================================
+let toastTimer;
+function toast(msg, type=''){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast on ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('on'), 2400);
+}
+function openModal(html){ $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+
+function go(path, replace=false){
+  if(replace) history.replaceState(null, '', path);
+  else history.pushState(null, '', path);
+  render();
+}
+function navigate(path){ go(path); closeSide(); }
+
+function openSide(){ $('#side').classList.add('open'); $('#scrim').classList.add('on'); }
+function closeSide(){ $('#side').classList.remove('open'); $('#scrim').classList.remove('on'); }
+
+function switchLang(){
+  state.lang = state.lang === 'ml' ? 'en' : 'ml';
+  localStorage.setItem('mh_lang', state.lang);
+  render();
+}
+function setLang(l){
+  state.lang = l;
+  localStorage.setItem('mh_lang', l);
+  render();
+}
+function logout(){
+  state.me = null;
+  localStorage.removeItem('mh_user');
+  go('/login', true);
+}
+
+// ============================================================
+// 7. ഫ്രെയിം
+// ============================================================
+function renderFrame(){
+  const top = $('#top'), side = $('#side'), nav = $('#nav');
+  const path = state.route;
+  document.body.classList.toggle('bare', !state.me);
+
+  if(!state.me){
+    top.innerHTML = '';
+    side.innerHTML = '';
+    nav.innerHTML = '';
+    return;
+  }
+
+  const brand = `<a class="brand" href="/" onclick="navigate('/');return false">
+    <span>PUTHANPALLI</span><span>MAHALLU</span></a>`;
+
+  if(isMember()){
+    top.innerHTML = `
+      <button class="tbtn" onclick="openSide()">${icon('menu')}</button>
+      ${brand}<div class="sp"></div>
+      <button class="tbtn" onclick="switchLang()">${icon('lang')}</button>
+    `;
+  } else {
+    const searchBox = `<div class="topsearch">${icon('search')}
+      <input type="search" placeholder="${t('search_ph')}" onkeydown="if(event.key==='Enter'&&this.value.trim())navigate('/houses?q='+encodeURIComponent(this.value.trim()))">
+    </div>`;
+    top.innerHTML = `
+      <button class="tbtn" onclick="openSide()">${icon('menu')}</button>
+      ${brand}<div class="sp"></div>
+      ${searchBox}
+      <button class="tbtn" onclick="switchLang()">${icon('lang')}</button>
+    `;
+  }
+
+  const adminNav = [
+    ['/', 'home', 'home'],
+    ['/collect', 'collect', 'rupee'],
+    ['/houses', 'houses', 'house'],
+    ['/arrears', 'arrears', 'alert'],
+    ['/accounts', 'accounts', 'book'],
+    ['/reports', 'reports', 'chart'],
+    ['/settings', 'settings', 'gear'],
+    ['/audit', 'audit', 'shield']
+  ];
+  const memberNav = [
+    ['/', 'my_house', 'house'],
+    ['/my', 'my_account', 'user']
+  ];
+  const items = isMember() ? memberNav : adminNav;
+  const isOn = (href) => {
+    if(href === '/') return path === '/' || (isMember() && path.startsWith('/my'));
+    return path.startsWith(href);
+  };
+  side.innerHTML = items.map(([href, key, ic]) => `
+    <a href="${href}" class="${isOn(href)?'on':''}" onclick="navigate('${href}');return false">
+      ${icon(ic)} ${t(key)}
+    </a>
+  `).join('') + `
+    <div class="foot">
+      <b>${esc(db.mahalName)}</b><br>
+      ${esc(state.me.name)} · ${t('role_'+state.me.role)}<br>
+      <a href="#" onclick="logout();return false" style="color:var(--red);font-weight:700">
+        ${icon('out')} ${t('logout')}
+      </a>
+    </div>
+  `;
+
+  if(isMember()){
+    nav.innerHTML = memberNav.map(([href, key, ic]) => `
+      <a href="${href}" class="${isOn(href)?'on':''}" onclick="navigate('${href}');return false">
+        ${icon(ic)}<span>${t(key)}</span>
+      </a>
+    `).join('');
+  } else {
+    const bottom = [
+      ['/', 'home', 'home'],
+      ['/collect', 'collect', 'rupee'],
+      ['/houses', 'houses', 'house'],
+      ['/arrears', 'arrears', 'alert'],
+      ['/more', 'more', 'more']
+    ];
+    nav.innerHTML = bottom.map(([href, key, ic]) => {
+      let on = href === '/more' ? /^\/(settings|audit|reports|accounts)/.test(path) : isOn(href);
+      return `<a href="${href}" class="${on?'on':''}" onclick="navigate('${href}');return false">
+        ${icon(ic)}<span>${t(key)}</span></a>`;
+    }).join('');
+  }
+}
+
+// ============================================================
+// 8. Router + Render
+// ============================================================
+function matchRoute(path){
+  if(/^\/login$/.test(path)) return screenLogin();
+  if(/^\/$/.test(path)) return isMember() ? screenMy() : screenHome();
+  if(/^\/my$/.test(path)) return screenMy();
+  if(/^\/collect$/.test(path)) return screenCollect();
+  let m;
+  if((m = path.match(/^\/collect\/(\d+)$/))) return screenCollect(+m[1]);
+  if((m = path.match(/^\/receipt\/(\d+)$/))) return screenReceipt(+m[1]);
+  if(/^\/houses$/.test(path)) return screenHouses();
+  if(/^\/house\/new$/.test(path)) return screenHouseForm(null);
+  if((m = path.match(/^\/house\/(\d+)$/))) return screenHouse(+m[1]);
+  if((m = path.match(/^\/house\/(\d+)\/edit$/))) return screenHouseForm(+m[1]);
+  if(/^\/arrears$/.test(path)) return screenArrears();
+  if(/^\/accounts$/.test(path)) return screenAccounts();
+  if(/^\/reports$/.test(path)) return screenReports();
+  if(/^\/settings$/.test(path)) return screenSettings();
+  if(/^\/audit$/.test(path)) return screenAudit();
+  return screenHome();
+}
+
+function render(){
+  const full = location.pathname + location.search;
+  const [p, q] = full.split('?');
+  state.route = p;
+  state.query = {};
+  if(q){
+    new URLSearchParams(q).forEach((v,k)=>{ state.query[k] = v; });
+  }
+  renderFrame();
+  const main = $('#main');
+  main.innerHTML = '';
+  if(!state.me && p !== '/login'){
+    go('/login', true);
+    return;
+  }
+  matchRoute(p);
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// 9. ലോഗിൻ
+// ============================================================
+const STAFF_USERS = [
+  {id:1, name:'പ്രസിഡന്റ്', role:'president', username:'president', pin:'1111', lang:'ml'},
+  {id:2, name:'സെക്രട്ടറി', role:'secretary', username:'secretary', pin:'2222', lang:'ml'},
+  {id:3, name:'ട്രഷറർ', role:'treasurer', username:'treasurer', pin:'3333', lang:'ml'},
+  {id:4, name:'കളക്ടർ', role:'collector', username:'collector', pin:'4444', lang:'ml'}
+];
+
+function screenLogin(){
+  $('#main').innerHTML = `
+    <div style="max-width:380px;margin:40px auto">
+      <div class="card">
+        <div class="center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 14px">
+            ${icon('mosque')}
+          </div>
+          <h1>${esc(db.mahalName)}</h1>
+        </div>
+
+        <label>${t('username')}</label>
+        <input id="loginUser" type="text" autocomplete="username" autocapitalize="characters"
+               placeholder="${t('username_ph')}" spellcheck="false">
+
+        <label>${t('pin')}</label>
+        <input id="loginPin" type="password" autocomplete="current-password"
+               placeholder="${t('password_ph')}">
+
+        <button class="btn block mt" onclick="doLogin()">${icon('check')} ${t('login')}</button>
+
+        <div class="login-hint">
+          <b>എങ്ങനെ ലോഗിൻ ചെയ്യാം:</b><br><br>
+          <b>വീട്ടുകാർ:</b><br>
+          യൂസർനെയിം: വീട് നമ്പർ <code>H-001</code><br>
+          പാസ്വേഡ്: ഫോൺ നമ്പർ <code>9847000001</code><br><br>
+          <b>ഭരണസമിതി:</b><br>
+          <code>president</code> / <code>1111</code><br>
+          <code>secretary</code> / <code>2222</code><br>
+          <code>treasurer</code> / <code>3333</code><br>
+          <code>collector</code> / <code>4444</code>
+        </div>
+      </div>
+    </div>
+  `;
+  const user = $('#loginUser'), pin = $('#loginPin');
+  user.addEventListener('keydown', e => { if(e.key === 'Enter') pin.focus(); });
+  pin.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+  setTimeout(()=> user?.focus(), 100);
+}
+
+function doLogin(){
+  const unameRaw = $('#loginUser').value.trim();
+  const pass = $('#loginPin').value.trim();
+  if(!unameRaw || !pass){ toast(t('login_failed'), 'err'); return; }
+
+  const uname = normalizeUsername(unameRaw);
+  let user = null;
+
+  const staff = STAFF_USERS.find(u =>
+    normalizeUsername(u.username) === uname ||
+    normalizeUsername(u.role) === uname ||
+    normalizeUsername(u.name) === uname
+  );
+  if(staff && staff.pin === pass){
+    user = staff;
+  }
+
+  if(!user){
+    const house = db.houses.find(h => normalizeUsername(h.house_no) === uname);
+    if(house){
+      const phone = String(house.phone || '').replace(/\D/g,'');
+      if(phone && phone === String(pass).replace(/\D/g,'')){
+        user = {
+          id: 1000 + Number(house.id),
+          name: house.holder_name,
+          role: 'member',
+          username: house.house_no,
+          lang: localStorage.getItem('mh_lang') || 'ml',
+          houseId: Number(house.id)
+        };
+      }
+    }
+  }
+
+  if(!user){ toast(t('login_failed'), 'err'); return; }
+
+  state.me = user;
+  state.lang = user.lang || localStorage.getItem('mh_lang') || 'ml';
+  localStorage.setItem('mh_user', JSON.stringify({id:user.id, role:user.role, houseId:user.houseId||null, name:user.name, username:user.username}));
+  localStorage.setItem('mh_lang', state.lang);
+  audit('login', user.name+' ('+user.role+') logged in');
+  go('/', true);
+}
+
+// ============================================================
+// 10. ഹോം
+// ============================================================
+function screenHome(){
+  const cur = currentMonth();
+  const houses = db.houses;
+  const monthTotal = db.payments.filter(p => p.month === cur).reduce((s,p) => s + Number(p.amount), 0);
+  let totalDue = 0;
+  houses.forEach(h => { totalDue += houseDue(h); });
+  const recent = [...db.payments].sort((a,b) => b.id - a.id).slice(0, 5);
+
+  $('#main').innerHTML = `
+    <div class="mb">
+      <h1 style="margin:0">${t('welcome')}, ${esc(state.me.name)}</h1>
+      <div class="muted">${monthLabel(cur)}</div>
+    </div>
+    <div class="grid g2 mb">
+      <div class="stat"><span class="lbl">${t('total_houses')}</span><span class="val">${houses.length}</span></div>
+      <div class="stat info"><span class="lbl">${t('month_collection')}</span><span class="val">${formatINR(monthTotal)}</span></div>
+      <div class="stat ${totalDue>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(totalDue)}</span></div>
+      <div class="stat"><span class="lbl">${t('total_income')}</span><span class="val">${formatINR(voucherTotal('in'))}</span></div>
+    </div>
+    <div class="card">
+      <h2>${t('quick_actions')}</h2>
+      <div class="grid g2">
+        <button class="btn" onclick="navigate('/collect')">${icon('rupee')} ${t('collect')}</button>
+        <button class="btn sec" onclick="navigate('/house/new')">${icon('plus')} ${t('add_house')}</button>
+        <button class="btn sec" onclick="navigate('/arrears')">${icon('alert')} ${t('arrears')}</button>
+        <button class="btn sec" onclick="navigate('/reports')">${icon('chart')} ${t('reports')}</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>${t('recent_payments')}</h2>
+      ${recent.length ? `<div class="list">${recent.map(p => {
+        const h = db.houses.find(x => x.id === p.house_id);
+        return `<div class="it" onclick="navigate('/receipt/${p.id}')">
+          <div class="ic">${icon('rupee')}</div>
+          <div class="tx">
+            <b>${esc(h?.holder_name || '?')}</b>
+            <small>${esc(h?.house_name||'')} · ${monthLabel(p.month)} · ${t(p.mode)} · ${fmtDate(p.date)}</small>
+          </div>
+          <div class="amt paid">${formatINR(p.amount)}</div>
+        </div>`;
+      }).join('')}</div>` : `<div class="empty">${icon('rupee')}<div>${t('no_payments')}</div></div>`}
+    </div>
+  `;
+}
+
+// ============================================================
+// 11. പിരിവ്
+// ============================================================
+function screenCollect(houseId){
+  const cur = currentMonth();
+  const houses = db.houses.slice().sort((a,b) => (a.house_no||'').localeCompare(b.house_no||''));
+  const selected = houseId ? db.houses.find(h => h.id === houseId) : null;
+
+  if(selected){
+    const due = houseDue(selected);
+    const months = pendingMonths(selected);
+    $('#main').innerHTML = `
+      <a class="back" href="#" onclick="navigate('/collect');return false">${icon('back')} ${t('back')}</a>
+      <div class="card">
+        <h1>${esc(selected.holder_name)}</h1>
+        <div class="muted">${esc(selected.house_no)} · ${esc(selected.house_name||'')} · ${esc(selected.phone)}</div>
+        <div class="grid g2 mt">
+          <div class="stat"><span class="lbl">${t('monthly_amt')}</span><span class="val">${formatINR(selected.monthly_amount)}</span></div>
+          <div class="stat ${due>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(due)}</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>${t('pay')}</h2>
+        <label>${t('month')}</label>
+        <select id="payMonth">
+          ${months.length ? months.map(m => `<option value="${m}">${monthLabel(m)} (${formatINR(selected.monthly_amount)} ${t('due')})</option>`).join('')
+            : `<option value="${cur}">${monthLabel(cur)}</option>`}
+        </select>
+        <label>${t('amount')}</label>
+        <input id="payAmount" type="text" inputmode="decimal" value="${(Number(selected.monthly_amount)/100).toFixed(2)}">
+        <label>${t('mode')}</label>
+        <select id="payMode">
+          <option value="cash">${t('cash')}</option>
+          <option value="upi">${t('upi')}</option>
+          <option value="bank">${t('bank')}</option>
+          <option value="cheque">${t('cheque')}</option>
+        </select>
+        <label>${t('date')}</label>
+        <input id="payDate" type="date" value="${todayIST()}">
+        <label>${t('note')}</label>
+        <input id="payNote" type="text">
+        <button class="btn block mt" onclick="savePayment(${selected.id})">${icon('check')} ${t('pay')}</button>
+      </div>
+    `;
+    return;
+  }
+
+  const search = (state.query.q || '').toLowerCase();
+  const list = houses.filter(h => !search
+    || (h.house_no||'').toLowerCase().includes(search)
+    || (h.holder_name||'').toLowerCase().includes(search)
+    || (h.house_name||'').toLowerCase().includes(search));
+
+  $('#main').innerHTML = `
+    <div class="mb" style="display:flex;align-items:center;gap:10px">
+      <h1 style="margin:0">${t('collect')}</h1>
+      <div class="sp"></div>
+      <button class="btn sm sec" onclick="navigate('/house/new')">${icon('plus')} ${t('add_house')}</button>
+    </div>
+    ${search ? `<p class="muted mb">"${esc(state.query.q)}" — ${list.length} ${t('houses')}</p>` : ''}
+    <div class="card tight">
+      ${list.length ? `<div class="list">${list.map(h => {
+        const due = houseDue(h);
+        return `<div class="it" onclick="navigate('/collect/${h.id}')">
+          <div class="ic">${icon('house')}</div>
+          <div class="tx">
+            <b>${esc(h.holder_name)}</b>
+            <small>${esc(h.house_no)} · ${esc(h.house_name||'')} · ${formatINR(h.monthly_amount)}/${t('month')}</small>
+          </div>
+          <div class="amt ${due>0?'due':'paid'}">${due>0 ? formatINR(due) : '✓'}</div>
+        </div>`;
+      }).join('')}</div>` : `<div class="empty">${icon('house')}<div>${t('no_houses')}</div>
+        <button class="btn mt" onclick="navigate('/house/new')">${t('add_first_house')}</button></div>`}
+    </div>
+  `;
+}
+
+async function savePayment(houseId){
+  const month = $('#payMonth').value;
+  const amt = parseRupees($('#payAmount').value);
+  const mode = $('#payMode').value;
+  const date = $('#payDate').value;
+  const note = $('#payNote').value.trim();
+  if(!amt || amt <= 0){ toast(t('invalid'), 'err'); return; }
+  const h = db.houses.find(x => x.id === houseId);
+  if(!h){ toast(t('invalid'), 'err'); return; }
+
+  try {
+    const res = await apiCall('addPayment', {
+      house_id: houseId, month, amount: amt, mode, date, note
+    });
+    await audit('payment', `${h.holder_name} ${formatINR(amt)} for ${month}`);
+    await loadDB();
+    toast(t('payment_added'), 'ok');
+    navigate('/receipt/' + res.data.id);
+  } catch(err){
+    toast('പേയ്മെന്റ് സേവ് ചെയ്യാനായില്ല: '+err.message, 'err');
+  }
+}
+
+// ============================================================
+// 12. രസീത്
+// ============================================================
+function screenReceipt(id){
+  const p = db.payments.find(x => Number(x.id) === Number(id));
+  if(!p){ toast(t('invalid'),'err'); navigate('/'); return; }
+  const h = db.houses.find(x => x.id === p.house_id);
+  const due = h ? houseDue(h) : 0;
+
+  $('#main').innerHTML = `
+    <a class="back" href="#" onclick="history.back();return false">${icon('back')} ${t('back')}</a>
+    <div class="receipt">
+      <h2>${esc(db.mahalName)}</h2>
+      <div class="center muted" style="font-size:12px">${t('receipt')}</div>
+      <div class="line"></div>
+      <table>
+        <tr><td>${t('receipt_no')}</td><td>${esc(p.receipt_no)}</td></tr>
+        <tr><td>${t('date')}</td><td>${fmtDate(p.date)}</td></tr>
+        <tr><td>${t('house_no')}</td><td>${esc(h?.house_no||'')}</td></tr>
+        <tr><td>${t('holder_name')}</td><td>${esc(h?.holder_name||'')}</td></tr>
+        <tr><td>${t('house_name')}</td><td>${esc(h?.house_name||'')}</td></tr>
+        <tr><td>${t('month')}</td><td>${monthLabel(p.month)}</td></tr>
+        <tr><td>${t('mode')}</td><td>${t(p.mode)}</td></tr>
+        ${p.note ? `<tr><td>${t('note')}</td><td>${esc(p.note)}</td></tr>` : ''}
+      </table>
+      <div class="line"></div>
+      <div class="tot">${formatINR(p.amount)}</div>
+      <div class="line"></div>
+      <div class="center muted" style="font-size:11px">
+        ${t('total_due')}: ${formatINR(due)}<br>
+        ${t('paid_upto')}: ${paidUpto(h)}
+      </div>
+    </div>
+    <div class="grid g2 mt" style="max-width:420px;margin:14px auto 0">
+      <button class="btn" onclick="window.print()">${icon('print')} ${t('print')}</button>
+      <button class="btn sec" onclick="shareReceipt(${p.id})">${icon('share')} ${t('share')}</button>
+    </div>
+  `;
+}
+
+function shareReceipt(id){
+  const p = db.payments.find(x => Number(x.id) === Number(id));
+  const h = db.houses.find(x => x.id === p.house_id);
+  const text = `${db.mahalName}\n${t('receipt')}: ${p.receipt_no}\n${h?.holder_name} (${h?.house_no}) ${h?.house_name||''}\n${monthLabel(p.month)}\n${formatINR(p.amount)}\n${fmtDate(p.date)}`;
+  if(navigator.share){ navigator.share({title: 'Receipt', text}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=> toast('Copied', 'ok')); }
+}
+
+// ============================================================
+// 13. വീടുകൾ
+// ============================================================
+function screenHouses(){
+  const search = (state.query.q || '').toLowerCase();
+  const list = db.houses.filter(h => !search
+    || (h.house_no||'').toLowerCase().includes(search)
+    || (h.holder_name||'').toLowerCase().includes(search)
+    || (h.house_name||'').toLowerCase().includes(search)
+    || (h.phone||'').includes(search));
+
+  $('#main').innerHTML = `
+    <div class="mb" style="display:flex;align-items:center;gap:10px">
+      <h1 style="margin:0">${t('houses')}</h1>
+      <div class="sp"></div>
+      <button class="btn sm" onclick="navigate('/house/new')">${icon('plus')} ${t('add_house')}</button>
+    </div>
+    ${search ? `<p class="muted mb">"${esc(state.query.q)}" — ${list.length}</p>` : ''}
+    <div class="card tight">
+      ${list.length ? `<div class="list">${list.map(h => {
+        const due = houseDue(h);
+        return `<div class="it" onclick="navigate('/house/${h.id}')">
+          <div class="ic">${icon('house')}</div>
+          <div class="tx">
+            <b>${esc(h.holder_name)}</b>
+            <small>${esc(h.house_no)} · ${esc(h.house_name||'')} · ${esc(h.phone||'—')} · ${formatINR(h.monthly_amount)}</small>
+          </div>
+          <div class="amt ${due>0?'due':'paid'}">${due>0 ? formatINR(due) : '✓'}</div>
+        </div>`;
+      }).join('')}</div>` : `<div class="empty">${icon('house')}<div>${t('no_houses')}</div>
+        <button class="btn mt" onclick="navigate('/house/new')">${t('add_first_house')}</button></div>`}
+    </div>
+  `;
+}
+
+function screenHouse(id){
+  const h = db.houses.find(x => x.id === id);
+  if(!h){ toast(t('invalid'),'err'); navigate('/houses'); return; }
+  const due = houseDue(h);
+  const pays = db.payments.filter(p => p.house_id === id).sort((a,b) => b.id - a.id);
+  const months = pendingMonths(h);
+  const paid = paidUpto(h);
+
+  $('#main').innerHTML = `
+    <a class="back" href="#" onclick="navigate('/houses');return false">${icon('back')} ${t('houses')}</a>
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="ic" style="width:48px;height:48px;border-radius:12px;background:#eef1e8;display:grid;place-items:center;color:var(--green)">${icon('house')}</div>
+        <div style="flex:1">
+          <h1 style="margin:0">${esc(h.holder_name)}</h1>
+          <div class="muted">${esc(h.house_no)} · ${esc(h.house_name||'')} · ${esc(h.phone||'—')}</div>
+        </div>
+        <button class="btn sm sec" onclick="navigate('/house/${h.id}/edit')">${icon('edit')}</button>
+      </div>
+      <div class="grid g2 mt">
+        <div class="stat"><span class="lbl">${t('monthly_amt')}</span><span class="val">${formatINR(h.monthly_amount)}</span></div>
+        <div class="stat ${due>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(due)}</span></div>
+        <div class="stat"><span class="lbl">${t('members')}</span><span class="val">${h.members||0}</span></div>
+        <div class="stat"><span class="lbl">${t('paid_upto')}</span><span class="val" style="font-size:15px">${paid}</span></div>
+      </div>
+      <div class="grid g2 mt">
+        <button class="btn" onclick="navigate('/collect/${h.id}')">${icon('rupee')} ${t('pay')}</button>
+        <button class="btn sec" onclick="callHouse('${esc(h.phone||'')}')">${icon('user')} ${t('call')}</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>${t('payment_history')}</h2>
+      ${pays.length ? `<div class="list">${pays.map(p => `
+        <div class="it" onclick="navigate('/receipt/${p.id}')">
+          <div class="ic">${icon('rupee')}</div>
+          <div class="tx">
+            <b>${monthLabel(p.month)}</b>
+            <small>${t(p.mode)} · ${fmtDate(p.date)} · ${esc(p.receipt_no)}</small>
+          </div>
+          <div class="amt paid">${formatINR(p.amount)}</div>
+        </div>
+      `).join('')}</div>` : `<div class="empty">${icon('rupee')}<div>${t('no_payments')}</div></div>`}
+    </div>
+    ${months.length ? `<div class="card">
+      <h2>${t('pending')} ${t('months')}</h2>
+      <div class="tabs">${months.map(m => `<button onclick="quickPay(${h.id},'${m}')">${monthLabel(m)} — ${formatINR(h.monthly_amount)}</button>`).join('')}</div>
+    </div>` : ''}
+  `;
+}
+
+async function quickPay(houseId, month){
+  const h = db.houses.find(x => x.id === houseId);
+  if(!h) return;
+  try {
+    const res = await apiCall('addPayment', {
+      house_id: houseId, month, amount: Number(h.monthly_amount), mode:'cash', date: todayIST(), note:''
+    });
+    await audit('payment', `${h.holder_name} ${formatINR(h.monthly_amount)} for ${month}`);
+    await loadDB();
+    toast(t('payment_added'), 'ok');
+    navigate('/receipt/' + res.data.id);
+  } catch(err){
+    toast('പേയ്മെന്റ് സേവ് ചെയ്യാനായില്ല: '+err.message, 'err');
+  }
+}
+
+// ============================================================
+// 14. വീട് ഫോം
+// ============================================================
+function screenHouseForm(id){
+  const h = id ? db.houses.find(x => x.id === id) : null;
+  $('#main').innerHTML = `
+    <a class="back" href="#" onclick="history.back();return false">${icon('back')} ${t('back')}</a>
+    <div class="card">
+      <h1>${h ? t('edit_house') : t('add_house')}</h1>
+      <label>${t('house_no')}</label>
+      <input id="hNo" value="${esc(h?.house_no||'')}" placeholder="H-001">
+      <label>${t('holder_name')}</label>
+      <input id="hHolderName" value="${esc(h?.holder_name||'')}" placeholder="ഉദാ: മുഹമ്മദ് അഷ്റഫ്">
+      <label>${t('house_name')}</label>
+      <input id="hHouseName" value="${esc(h?.house_name||'')}" placeholder="ഉദാ: പുളിക്കൽ, പുത്തൻപുരയ്ക്കൽ, കല്ലിയൻ, വരിക്കോടൻ">
+      <label>${t('phone')}</label>
+      <input id="hPhone" type="tel" value="${esc(h?.phone||'')}" placeholder="10 അക്ക ഫോൺ നമ്പർ">
+      <label>${t('monthly_amt')} (₹)</label>
+      <input id="hMonthly" type="text" inputmode="decimal" value="${h ? (Number(h.monthly_amount)/100).toFixed(2) : '500.00'}">
+      <label>${t('members')}</label>
+      <input id="hMembers" type="number" value="${h?.members||0}">
+      <div class="grid g2 mt">
+        <button class="btn" onclick="saveHouse(${h?.id||0})">${icon('check')} ${t('save')}</button>
+        <button class="btn sec" onclick="history.back()">${t('cancel')}</button>
+      </div>
+      ${h ? `<button class="btn danger block mt" onclick="deleteHouse(${h.id})">${icon('x')} ${t('delete')}</button>` : ''}
+    </div>
+  `;
+}
+
+async function saveHouse(id){
+  const house_no = $('#hNo').value.trim();
+  const holder_name = $('#hHolderName').value.trim();
+  const house_name = $('#hHouseName').value.trim();
+  const phone = $('#hPhone').value.trim();
+  const monthly_amount = parseRupees($('#hMonthly').value);
+  const members = +$('#hMembers').value || 0;
+  if(!house_no || !holder_name || !monthly_amount){ toast(t('invalid'),'err'); return; }
+
+  const dup = db.houses.find(x => Number(x.id) !== Number(id) && normalizeUsername(x.house_no) === normalizeUsername(house_no));
+  if(dup){ toast('ഈ വീട് നമ്പർ നിലവിലുണ്ട്: '+dup.house_no, 'err'); return; }
+
+  try {
+    if(id){
+      await apiCall('updateHouse', { id, house_no, holder_name, house_name, phone, monthly_amount, members });
+      await audit('house', 'Edited '+holder_name);
+    } else {
+      await apiCall('addHouse', { house_no, holder_name, house_name, phone, monthly_amount, members });
+      await audit('house', 'Added '+holder_name);
+    }
+    await loadDB();
+    toast(t('saved'), 'ok');
+    navigate('/houses');
+  } catch(err){
+    toast('സേവ് ചെയ്യാനായില്ല: '+err.message, 'err');
+  }
+}
+
+async function deleteHouse(id){
+  const h = db.houses.find(x => x.id === id);
+  if(!h) return;
+  if(!confirm(t('are_you_sure') + ' ' + h.holder_name + '?')) return;
+  try {
+    await apiCall('deleteHouse', { id });
+    await audit('house', 'Deleted '+h.holder_name);
+    await loadDB();
+    toast(t('deleted'), 'ok');
+    navigate('/houses');
+  } catch(err){
+    toast('നീക്കാനായില്ല: '+err.message, 'err');
+  }
+}
+
+// ============================================================
+// 15. കുടിശ്ശിക
+// ============================================================
+function screenArrears(){
+  const rows = db.houses.map(h => ({h, due: houseDue(h), months: pendingMonths(h)}))
+    .filter(r => r.due > 0).sort((a,b) => b.due - a.due);
+  const totalDue = rows.reduce((s,r) => s + r.due, 0);
+
+  $('#main').innerHTML = `
+    <div class="mb"><h1>${t('arrears')}</h1></div>
+    <div class="card">
+      <div class="grid g2">
+        <div class="stat warn"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(totalDue)}</span></div>
+        <div class="stat"><span class="lbl">${t('houses')}</span><span class="val">${rows.length}</span></div>
+      </div>
+    </div>
+    <div class="card tight">
+      ${rows.length ? `<div class="list">${rows.map(({h,due,months}) => `
+        <div class="it" onclick="navigate('/house/${h.id}')">
+          <div class="ic">${icon('alert')}</div>
+          <div class="tx">
+            <b>${esc(h.holder_name)}</b>
+            <small>${esc(h.house_no)} · ${esc(h.house_name||'')} · ${months.length} ${t('months')} ${t('due')}</small>
+          </div>
+          <div class="amt due">${formatINR(due)}</div>
+        </div>
+      `).join('')}</div>` : `<div class="empty">${icon('check')}<div>${t('no_due')}</div></div>`}
+    </div>
+  `;
+}
+
+// ============================================================
+// 16. അക്കൗണ്ട്സ്
+// ============================================================
+function voucherTotal(type){
+  return db.vouchers.filter(v => v.type === type).reduce((s,v) => s + Number(v.amount), 0);
+}
+function screenAccounts(){
+  const income = voucherTotal('in');
+  const expense = voucherTotal('out');
+  const balance = income - expense;
+  const list = db.vouchers.slice().sort((a,b) => b.id - a.id);
+
+  $('#main').innerHTML = `
+    <div class="mb" style="display:flex;align-items:center;gap:10px">
+      <h1 style="margin:0">${t('accounts')}</h1>
+      <div class="sp"></div>
+      <button class="btn sm" onclick="openVoucherModal()">${icon('plus')} ${t('add_voucher')}</button>
+    </div>
+    <div class="grid g3 mb">
+      <div class="stat"><span class="lbl">${t('income')}</span><span class="val" style="color:var(--green)">${formatINR(income)}</span></div>
+      <div class="stat"><span class="lbl">${t('expense')}</span><span class="val" style="color:var(--red)">${formatINR(expense)}</span></div>
+      <div class="stat info"><span class="lbl">${t('balance')}</span><span class="val">${formatINR(balance)}</span></div>
+    </div>
+    <div class="card tight">
+      ${list.length ? `<div class="list">${list.map(v => `
+        <div class="it">
+          <div class="ic" style="background:${v.type==='in'?'#e3f1e0':'#fbe4e1'};color:${v.type==='in'?'#2d6a1f':'var(--red)'}">${icon(v.type==='in'?'down':'out')}</div>
+          <div class="tx">
+            <b>${esc(v.head)}</b>
+            <small>${fmtDate(v.date)}${v.note?' · '+esc(v.note):''}</small>
+          </div>
+          <div class="amt ${v.type==='in'?'paid':'due'}">${v.type==='in'?'+':'-'}${formatINR(v.amount)}</div>
+        </div>
+      `).join('')}</div>` : `<div class="empty">${icon('book')}<div>${t('no_data')}</div></div>`}
+    </div>
+  `;
+}
+function openVoucherModal(){
+  openModal(`
+    <h2>${t('add_voucher')}</h2>
+    <label>${t('type')}</label>
+    <select id="vType">
+      <option value="in">${t('in')}</option>
+      <option value="out">${t('out')}</option>
+    </select>
+    <label>${t('head')}</label>
+    <input id="vHead">
+    <label>${t('amount')} (₹)</label>
+    <input id="vAmount" type="text" inputmode="decimal">
+    <label>${t('date')}</label>
+    <input id="vDate" type="date" value="${todayIST()}">
+    <label>${t('note')}</label>
+    <input id="vNote">
+    <div class="grid g2 mt">
+      <button class="btn" onclick="saveVoucher()">${icon('check')} ${t('save')}</button>
+      <button class="btn sec" onclick="closeModal()">${t('cancel')}</button>
+    </div>
+  `);
+}
+async function saveVoucher(){
+  const type = $('#vType').value;
+  const head = $('#vHead').value.trim();
+  const amount = parseRupees($('#vAmount').value);
+  const date = $('#vDate').value;
+  const note = $('#vNote').value.trim();
+  if(!head || !amount){ toast(t('invalid'),'err'); return; }
+  try {
+    await apiCall('addVoucher', { type, head, amount, date, note });
+    await audit('voucher', `${type} ${head} ${formatINR(amount)}`);
+    await loadDB();
+    closeModal();
+    toast(t('voucher_added'), 'ok');
+    render();
+  } catch(err){
+    toast('സേവ് ചെയ്യാനായില്ല: '+err.message, 'err');
+  }
+}
+
+// ============================================================
+// 17. റിപ്പോർട്ടുകൾ
+// ============================================================
+function screenReports(){
+  const cur = currentMonth();
+  const months = [];
+  for(let i=11; i>=0; i--) months.push(addMonths(cur, -i));
+  const monthly = months.map(m => {
+    const paid = db.payments.filter(p => p.month === m).reduce((s,p)=>s+Number(p.amount),0);
+    const expected = db.houses.reduce((s,h)=>s+Number(h.monthly_amount),0);
+    return {m, paid, expected, pct: expected ? Math.round(paid/expected*100) : 0};
+  });
+  const max = Math.max(1, ...monthly.map(x => x.paid));
+  const totalYear = monthly.reduce((s,x)=>s+x.paid,0);
+
+  $('#main').innerHTML = `
+    <div class="mb"><h1>${t('reports')}</h1></div>
+    <div class="grid g2 mb">
+      <div class="stat info"><span class="lbl">${t('month_collection')}</span><span class="val">${formatINR(monthly[11]?.paid||0)}</span></div>
+      <div class="stat"><span class="lbl">12 ${t('months')}</span><span class="val">${formatINR(totalYear)}</span></div>
+    </div>
+    <div class="card">
+      <h2>${t('monthly_report')}</h2>
+      <div style="display:flex;align-items:flex-end;gap:6px;height:160px;padding:10px 0">
+        ${monthly.map(x => `
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end">
+            <div style="width:100%;background:var(--green);border-radius:6px 6px 0 0;height:${Math.max(4, x.paid/max*130)}px" title="${formatINR(x.paid)}"></div>
+            <div style="font-size:9px;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)">${x.m.slice(5)}/${x.m.slice(2,4)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <table style="width:100%;font-size:13px;margin-top:10px">
+        <thead><tr><th style="text-align:left">${t('month')}</th><th style="text-align:right">${t('total')}</th><th style="text-align:right">%</th></tr></thead>
+        <tbody>
+        ${monthly.slice().reverse().map(x => `<tr><td>${monthLabel(x.m)}</td><td style="text-align:right">${formatINR(x.paid)}</td><td style="text-align:right">${x.pct}%</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ============================================================
+// 18. സെറ്റിംഗ്സ്
+// ============================================================
+function screenSettings(){
+  $('#main').innerHTML = `
+    <div class="mb"><h1>${t('settings_title')}</h1></div>
+    <div class="card">
+      <h2>${t('mahal_name')}</h2>
+      <input id="setMahal" value="${esc(db.mahalName)}">
+      <button class="btn mt" onclick="saveSettings()">${icon('check')} ${t('save')}</button>
+    </div>
+    <div class="card">
+      <h2>${t('language')}</h2>
+      <div class="grid g2">
+        <button class="btn ${state.lang==='ml'?'':'sec'}" onclick="setLang('ml')">${t('malayalam')}</button>
+        <button class="btn ${state.lang==='en'?'':'sec'}" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>${t('backup')}</h2>
+      <div class="grid g2">
+        <button class="btn sec" onclick="exportJSON()">${icon('down')} ${t('backup')}</button>
+        <button class="btn sec" onclick="document.getElementById('restoreFile').click()">${icon('upload')} ${t('restore')}</button>
+        <button class="btn sec" onclick="exportCSV()">${icon('list')} ${t('export_csv')}</button>
+        <button class="btn sec" onclick="navigate('/audit')">${icon('shield')} ${t('audit')}</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json" class="hide" onchange="restoreJSON(this)">
+    </div>
+    <div class="card">
+      <h2>${t('logout')}</h2>
+      <button class="btn danger" onclick="logout()">${icon('out')} ${t('logout')}</button>
+    </div>
+  `;
+}
+function saveSettings(){
+  db.mahalName = $('#setMahal').value.trim() || 'മഹല്ല്';
+  localStorage.setItem('mh_mahalName', db.mahalName);
+  toast(t('saved'), 'ok');
+  render();
+}
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `PUTHANPALLI-backup-${todayIST()}.json`;
+  a.click();
+  toast(t('saved'), 'ok');
+}
+function restoreJSON(input){
+  const f = input.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const data = JSON.parse(r.result);
+      if(!data.houses) throw new Error('bad');
+      db = Object.assign(db, data);
+      toast(t('saved'), 'ok');
+      render();
+    }catch{ toast(t('invalid'), 'err'); }
+  };
+  r.readAsText(f);
+}
+function exportCSV(){
+  const rows = [['Receipt','Date','House No','House Name','Holder Name','Month','Amount','Mode','Note']];
+  db.payments.slice().sort((a,b)=>a.id-b.id).forEach(p => {
+    const h = db.houses.find(x => x.id === p.house_id);
+    rows.push([p.receipt_no, p.date, h?.house_no||'', h?.house_name||'', h?.holder_name||'', p.month, (Number(p.amount)/100).toFixed(2), p.mode, p.note||'']);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(c => /[",\n]/.test(c) ? '"'+String(c).replace(/"/g,'""')+'"' : c).join(',')).join('\r\n');
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `payments-${todayIST()}.csv`;
+  a.click();
+}
+
+// ============================================================
+// 19. ഓഡിറ്റ്
+// ============================================================
+function screenAudit(){
+  const list = db.audit.slice().sort((a,b) => String(b.ts).localeCompare(String(a.ts)));
+  $('#main').innerHTML = `
+    <a class="back" href="#" onclick="navigate('/settings');return false">${icon('back')} ${t('settings')}</a>
+    <div class="mb"><h1>${t('audit')}</h1></div>
+    <div class="card tight">
+      ${list.length ? `<div class="list">${list.slice(0,100).map(a => `
+        <div class="it">
+          <div class="ic">${icon('shield')}</div>
+          <div class="tx">
+            <b>${esc(a.action)}</b>
+            <small>${esc(a.detail)} · ${esc(a.user_name)}</small>
+          </div>
+          <div class="muted" style="font-size:11px;text-align:right">${String(a.ts||'').slice(0,16).replace('T',' ')}</div>
+        </div>
+      `).join('')}</div>` : `<div class="empty">${icon('shield')}<div>${t('no_data')}</div></div>`}
+    </div>
+  `;
+}
+
+// ============================================================
+// 20. അംഗത്തിന്റെ വീട്
+// ============================================================
+function screenMy(){
+  const h = db.houses.find(x => x.id === state.me.houseId);
+  if(!h){
+    $('#main').innerHTML = `<div class="empty">${icon('house')}<div>${t('no_houses')}</div></div>`;
+    return;
+  }
+  const due = houseDue(h);
+  const pays = db.payments.filter(p => p.house_id === h.id).sort((a,b)=>b.id-a.id);
+  const paid = paidUpto(h);
+
+  $('#main').innerHTML = `
+    <div class="mb"><h1>${t('my_house')}</h1></div>
+    <div class="card">
+      <h2>${esc(h.holder_name)}</h2>
+      <div class="muted">${esc(h.house_no)} · ${esc(h.house_name||'')} · ${esc(h.phone||'')}</div>
+      <div class="grid g2 mt">
+        <div class="stat"><span class="lbl">${t('monthly_amt')}</span><span class="val">${formatINR(h.monthly_amount)}</span></div>
+        <div class="stat ${due>0?'warn':''}"><span class="lbl">${t('total_due')}</span><span class="val">${formatINR(due)}</span></div>
+        <div class="stat"><span class="lbl">${t('paid_upto')}</span><span class="val" style="font-size:15px">${paid}</span></div>
+        <div class="stat"><span class="lbl">${t('members')}</span><span class="val">${h.members||0}</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>${t('payment_history')}</h2>
+      ${pays.length ? `<div class="list">${pays.map(p => `
+        <div class="it" onclick="navigate('/receipt/${p.id}')">
+          <div class="ic">${icon('rupee')}</div>
+          <div class="tx"><b>${monthLabel(p.month)}</b><small>${t(p.mode)} · ${fmtDate(p.date)}</small></div>
+          <div class="amt paid">${formatINR(p.amount)}</div>
+        </div>
+      `).join('')}</div>` : `<div class="empty">${icon('rupee')}<div>${t('no_payments')}</div></div>`}
+    </div>
+  `;
+}
+
+// ============================================================
+// 21. കുടിശ്ശിക കണക്കുകൂട്ടൽ
+// ============================================================
+function pendingMonths(h){
+  const cur = currentMonth();
+  let start = addMonths(cur, -11);
+  const pays = db.payments.filter(p => p.house_id === h.id);
+  if(pays.length){
+    const earliest = pays.map(p => p.month).sort()[0];
+    if(earliest < start) start = earliest;
+  }
+  const paidSet = new Set(pays.map(p => p.month));
+  const out = [];
+  let m = start;
+  while(m <= cur){
+    if(!paidSet.has(m)) out.push(m);
+    m = addMonths(m, 1);
+  }
+  return out;
+}
+function houseDue(h){ return pendingMonths(h).length * Number(h.monthly_amount); }
+function paidUpto(h){
+  const pays = db.payments.filter(p => p.house_id === h.id).map(p => p.month).sort();
+  if(!pays.length) return '—';
+  return monthLabel(pays[pays.length-1]);
+}
+function callHouse(phone){
+  if(!phone){ toast(t('invalid'),'err'); return; }
+  location.href = 'tel:' + phone;
+}
+
+// ============================================================
+// 22. ബൂട്ട്
+// ============================================================
+async function boot(){
+  state.lang = localStorage.getItem('mh_lang') || 'ml';
+  db.mahalName = localStorage.getItem('mh_mahalName') || 'പുത്തൻപള്ളി മഹല്ല്';
+
+  // സേവ് ചെയ്ത യൂസർ
+  const saved = localStorage.getItem('mh_user');
+  if(saved){
+    try{
+      const parsed = JSON.parse(saved);
+      if(parsed.role && parsed.role !== 'member'){
+        const u = STAFF_USERS.find(x => x.role === parsed.role);
+        if(u) state.me = u;
+      } else if(parsed.houseId){
+        state.me = {
+          id: 1000 + Number(parsed.houseId),
+          name: parsed.name,
+          role: 'member',
+          username: parsed.username,
+          lang: state.lang,
+          houseId: Number(parsed.houseId)
+        };
+      }
+    }catch{}
+  }
+
+  // ഡാറ്റ ലോഡ്
+  if(state.me){
+    try {
+      await loadDB();
+    } catch(err){
+      console.error('loadDB failed:', err);
+      toast('ഡാറ്റ ലോഡ് ചെയ്യാനായില്ല. API URL പരിശോധിക്കുക.', 'err');
+    }
+  } else {
+    // ലോഗിൻ സ്ക്രീനിൽ വീട്ടുകാരുടെ ലിസ്റ്റ് ആവശ്യമില്ല, പക്ഷേ loadDB ചെയ്യുന്നു
+    try { await loadDB(); } catch(err){ console.error(err); }
+  }
+
+  render();
+}
+
+window.addEventListener('popstate', render);
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+Object.assign(window, {
+  navigate, go, render, boot, toast, closeModal,
+  doLogin, logout, switchLang, openSide, closeSide,
+  saveHouse, deleteHouse, savePayment, shareReceipt,
+  openVoucherModal, saveVoucher, saveSettings, setLang,
+  exportJSON, restoreJSON, exportCSV, callHouse, quickPay
+});
+
+boot();
+</script>
+</body>
+</html>
